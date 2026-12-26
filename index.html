@@ -44,7 +44,8 @@
 
   /* ---------- settings ---------- */
   .settings{
-    position:absolute;top:64px;inset-inline-end:18px;z-index:30;width:min(300px,calc(100vw - 36px));
+    position:fixed;top:calc(68px + env(safe-area-inset-top,0px));inset-inline-end:18px;z-index:30;width:min(300px,calc(100vw - 36px));
+    max-height:calc(100dvh - 88px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;
     background:rgba(0,10,3,.96);border:1px solid var(--line);border-radius:14px;padding:16px;
     box-shadow:0 0 34px rgba(43,255,98,.22);display:none;
   }
@@ -144,6 +145,9 @@
   .verdict b{font-family:var(--mono);color:var(--green);letter-spacing:.06em}
   footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:var(--green-faint);font-size:13px;line-height:1.65;text-align:center}
   footer .z{font-family:var(--mono);font-weight:800;color:var(--green);font-size:18px}
+  .ltr-num{direction:ltr;unicode-bidi:isolate}
+  [dir="rtl"] .ltr-num{text-align:right}
+  .log .pair.ltr-num{display:inline-block}
   @media (max-width:560px){ .chip{font-size:11px;padding:6px 9px} .top-clock{display:none} .burger{margin-inline-start:auto} }
   @media (prefers-reduced-motion:reduce){ .axis{animation:none} html{scroll-behavior:auto} }
 </style>
@@ -206,9 +210,9 @@
       </svg>
       <div class="axis"><div><div class="z">Z</div><small>XTB</small></div></div>
       <div class="chip" style="left:13%;top:27%">EURUSD<small data-i18n="chipMain">MAIN PAIR</small></div>
-      <div class="chip" style="left:87%;top:27%">16:00–18:30<small data-i18n="chipWindow">WINDOW</small></div>
+      <div class="chip ltr-num" dir="ltr" style="left:87%;top:27%">16:00–18:30<small data-i18n="chipWindow">WINDOW</small></div>
       <div class="chip" style="left:12%;top:73%"><span data-i18n="chipDays">Tue–Thu</span><small data-i18n="chipDaysSub">BEST DAYS</small></div>
-      <div class="chip" style="left:88%;top:73%">€1,000<small data-i18n="chipSim">SIMULATION</small></div>
+      <div class="chip ltr-num" dir="ltr" style="left:88%;top:73%">€1,000<small data-i18n="chipSim">SIMULATION</small></div>
       <div class="chip" style="left:50%;top:14%"><span data-i18n="chipAcc">ACCURACY 55%</span><small data-i18n="chipAccSub">CLAIMED · 1/1 HIT · NOT PROVEN YET</small></div>
       <div class="chip" style="left:50%;top:86%"><span data-i18n="chipNoTrade">NO TRADE IS A DECISION</span></div>
     </div>
@@ -227,17 +231,17 @@
     <div class="grid">
       <div class="card primary">
         <div class="k" data-i18n="w1k">MAIN WINDOW · EURUSD</div>
-        <div class="v">16:00–18:30</div>
+        <div class="v ltr-num" dir="ltr">16:00–18:30</div>
         <p data-i18n="w1p">Tuesday to Thursday. The one window that matters at the start. Outside it, we watch and learn — we do not force trades.</p>
       </div>
       <div class="card">
         <div class="k" data-i18n="w2k">EUROPE OPEN</div>
-        <div class="v">09:00–11:00</div>
+        <div class="v ltr-num" dir="ltr">09:00–11:00</div>
         <p data-i18n="w2p">London wakes up. Good for observing direction, not our first trading window.</p>
       </div>
       <div class="card">
         <div class="k" data-i18n="w3k">AMERICA OPEN</div>
-        <div class="v">15:30–16:00</div>
+        <div class="v ltr-num" dir="ltr">15:30–16:00</div>
         <p data-i18n="w3p">New York opens and volatility jumps. We wait for the first chaos to settle, then our window begins.</p>
       </div>
     </div>
@@ -247,11 +251,11 @@
     <h2 data-i18n="avoidTitle">HOURS TO AVOID</h2>
     <p class="sub" data-i18n="avoidSub">Big news can move the price violently in seconds and widen spreads. On these moments: no trade, whatever the chart says.</p>
     <div class="grid">
-      <div class="card"><div class="k">CPI · NFP</div><div class="v">14:30</div><p data-i18n="a1p">US inflation and jobs data. The most dangerous minutes of the month.</p></div>
-      <div class="card"><div class="k">ECB</div><div class="v">14:15</div><p data-i18n="a2p">European Central Bank rate decision. EURUSD can jump both ways.</p></div>
-      <div class="card"><div class="k">FOMC</div><div class="v">20:00</div><p data-i18n="a3p">US Federal Reserve decision, in the evening. We are already out by then.</p></div>
-      <div class="card"><div class="k" data-i18n="a4k">WEEKENDS</div><div class="v">Sat–Sun</div><p data-i18n="a4p">Forex markets are closed. Rest, review the week, prepare the next one.</p></div>
-      <div class="card"><div class="k" data-i18n="a5k">OVERNIGHT</div><div class="v">23:00–07:00</div><p data-i18n="a5p">Holding overnight costs swap every night and killed our first backtest. At the start: never.</p></div>
+      <div class="card"><div class="k">CPI · NFP</div><div class="v ltr-num" dir="ltr">14:30</div><p data-i18n="a1p">US inflation and jobs data. The most dangerous minutes of the month.</p></div>
+      <div class="card"><div class="k">ECB</div><div class="v ltr-num" dir="ltr">14:15</div><p data-i18n="a2p">European Central Bank rate decision. EURUSD can jump both ways.</p></div>
+      <div class="card"><div class="k">FOMC</div><div class="v ltr-num" dir="ltr">20:00</div><p data-i18n="a3p">US Federal Reserve decision, in the evening. We are already out by then.</p></div>
+      <div class="card"><div class="k" data-i18n="a4k">WEEKENDS</div><div class="v" data-i18n="weekendDays">Sat–Sun</div><p data-i18n="a4p">Forex markets are closed. Rest, review the week, prepare the next one.</p></div>
+      <div class="card"><div class="k" data-i18n="a5k">OVERNIGHT</div><div class="v ltr-num" dir="ltr">23:00–07:00</div><p data-i18n="a5p">Holding overnight costs swap every night and killed our first backtest. At the start: never.</p></div>
     </div>
   </section>
 
@@ -274,7 +278,7 @@
     <div class="log">
       <div class="row">
         <span class="pair">#1 · BTC · <b>55%</b> <span data-i18n="logUp">up in one hour</span></span>
-        <span class="pair">50,043.85 → <b>50,062.75</b></span>
+        <span class="pair ltr-num" dir="ltr"><bdi>50,043.85 → <b>50,062.75</b></bdi></span>
         <span class="pair" data-i18n="logHit">HIT — slightly</span>
       </div>
       <p data-i18n="logNote">The first test, 26 December 2026. It rose a little and the prediction was right — and alone it proves nothing. The series continues in simulation, trade by trade, with every result counted after costs.</p>
@@ -314,8 +318,8 @@
   <section id="costs">
     <h2 data-i18n="cTitle">COSTS DECIDE FIRST</h2>
     <ul class="facts">
-      <li><b>~0.01%</b><span data-i18n="c1">EURUSD and major index spreads are about 0.01% of nominal value — the cheapest category.</span></li>
-      <li><b>0.28–0.44%+</b><span data-i18n="c2">Stock, crypto and 24/7 CFDs cost 0.28–0.44% or more: roughly 30–50 times more, relatively.</span></li>
+      <li><b class="ltr-num" dir="ltr">~0.01%</b><span data-i18n="c1">EURUSD and major index spreads are about 0.01% of nominal value — the cheapest category.</span></li>
+      <li><b class="ltr-num" dir="ltr">0.28–0.44%+</b><span data-i18n="c2">Stock, crypto and 24/7 CFDs cost 0.28–0.44% or more: roughly 30–50 times more, relatively.</span></li>
       <li><b data-i18n="c3b">Swap = full nominal</b><span data-i18n="c3">Overnight swap is charged on the full nominal value, not the margin: index/gold long about 7–9% a year, oil about 16%, Bitcoin about 35.5%.</span></li>
       <li><b data-i18n="c4b">~1% round trip</b><span data-i18n="c4">Currency conversion: real foreign stocks about 0.5% each way, roughly 1% there and back. CFD conversion is about 0.5% of the result only.</span></li>
       <li><b data-i18n="c5b">Minimum size</b><span data-i18n="c5">The minimum trade size is the real constraint. If it breaks the €5 risk limit, the decision is no trade.</span></li>
@@ -326,13 +330,13 @@
     <h2 data-i18n="mTitle">MARGIN CORRECTION · 24 DEC 2026</h2>
     <p class="sub" data-i18n="mSub">From the XTB Spain margin table dated 24 December 2026 (retail). The margin table and the app ticket beat marketing instrument pages.</p>
     <ul class="facts">
-      <li><b>.24H7 = 20% (1:5)</b><span data-i18n="m1">All listed .24H7 instruments carry 20% retail margin — not the 50% (1:2) shown on the ANTH.24H7 instrument page. More leverage than the page suggests, not extra protection.</span></li>
-      <li><b>SPA35 10% · US500 5%</b><span data-i18n="m2">SPA35 margin is 10% (1:10); US500 is 5% (1:20).</span></li>
+      <li><b class="ltr-num" dir="ltr">.24H7 = 20% (1:5)</b><span data-i18n="m1">All listed .24H7 instruments carry 20% retail margin — not the 50% (1:2) shown on the ANTH.24H7 instrument page. More leverage than the page suggests, not extra protection.</span></li>
+      <li><b class="ltr-num" dir="ltr">SPA35 10% · US500 5%</b><span data-i18n="m2">SPA35 margin is 10% (1:10); US500 is 5% (1:20).</span></li>
       <li><b data-i18n="m3b">Multipliers</b><span data-i18n="m3">US500: index level × $50 per lot, minimum 0.01. SPA35: level × €10 per lot, minimum 0.005.</span></li>
       <li><b data-i18n="m4b">Hedging = both legs</b><span data-i18n="m4">Hedged positions now block the sum of both legs' margin. The one-margin hedge loophole is closed for new positions.</span></li>
-      <li><b>US500 min = 3.5R</b><span data-i18n="m5">Exercise: minimum US500 with a 0.5% stop risks about 3.5R. No trade.</span></li>
-      <li><b>SPA35 = 55–57%</b><span data-i18n="m6">Exercise: size fits, but break-even needs about 55% intraday, 57% after one night. No proven edge — no trade.</span></li>
-      <li><b>ANTH ≈ 0.89R</b><span data-i18n="m7">Exercise: the spread alone eats about 0.89R of a 0.5% target. No trade.</span></li>
+      <li><b class="ltr-num" dir="ltr">US500 min = 3.5R</b><span data-i18n="m5">Exercise: minimum US500 with a 0.5% stop risks about 3.5R. No trade.</span></li>
+      <li><b class="ltr-num" dir="ltr">SPA35 = 55–57%</b><span data-i18n="m6">Exercise: size fits, but break-even needs about 55% intraday, 57% after one night. No proven edge — no trade.</span></li>
+      <li><b class="ltr-num" dir="ltr">ANTH ≈ 0.89R</b><span data-i18n="m7">Exercise: the spread alone eats about 0.89R of a 0.5% target. No trade.</span></li>
     </ul>
   </section>
 
@@ -340,11 +344,11 @@
     <h2 data-i18n="tTitle">THE 70–80% TRUTH</h2>
     <ul class="facts">
       <li><b data-i18n="t1b">Manufactured</b><span data-i18n="t1">A 70–80% win rate is manufactured with a tiny target and a huge stop. A random walk gives it for free — with negative expectancy after spread.</span></li>
-      <li><b>+€1.17 / −€5.08</b><span data-i18n="t2">EURUSD at 80%: wins pay +€1.17, losses cost −€5.08. Expectancy is −€0.08 per trade. Winning often, losing money.</span></li>
-      <li><b>49–54%</b><span data-i18n="t3">Serious evidence on genuine directional accuracy sits around 49–54%, nowhere near 70–80%.</span></li>
-      <li><b>E[R] &gt; 0</b><span data-i18n="t4">The real target is positive net expectancy after spread, swap, conversion, slippage and tax — not win rate alone.</span></li>
-      <li><b>55.2%</b><span data-i18n="t5">At 19% Spanish savings tax, if losses cannot be offset, break-even alone rises to about 55.2%.</span></li>
-      <li><b>~783</b><span data-i18n="t6">Proving a true 55% edge needs about 783 independent predictions. 20–30 only teach the process.</span></li>
+      <li><b class="ltr-num" dir="ltr">+€1.17 / −€5.08</b><span data-i18n="t2">EURUSD at 80%: wins pay +€1.17, losses cost −€5.08. Expectancy is −€0.08 per trade. Winning often, losing money.</span></li>
+      <li><b class="ltr-num" dir="ltr">49–54%</b><span data-i18n="t3">Serious evidence on genuine directional accuracy sits around 49–54%, nowhere near 70–80%.</span></li>
+      <li><b class="ltr-num" dir="ltr">E[R] &gt; 0</b><span data-i18n="t4">The real target is positive net expectancy after spread, swap, conversion, slippage and tax — not win rate alone.</span></li>
+      <li><b class="ltr-num" dir="ltr">55.2%</b><span data-i18n="t5">At 19% Spanish savings tax, if losses cannot be offset, break-even alone rises to about 55.2%.</span></li>
+      <li><b class="ltr-num" dir="ltr">~783</b><span data-i18n="t6">Proving a true 55% edge needs about 783 independent predictions. 20–30 only teach the process.</span></li>
     </ul>
   </section>
 
@@ -352,11 +356,11 @@
     <h2 data-i18n="bTitle">FIRST BACKTEST — KILLED</h2>
     <p class="sub" data-i18n="bSub">Pre-registered EURUSD SMA20/50 on ECB daily reference rates, 2010–2026, with full XTB costs. Rules frozen before the data was touched.</p>
     <div class="kv">
-      <div class="row"><span class="lab" data-i18n="bk1">Development net (2010–2020)</span><span class="val">−14.33%</span></div>
-      <div class="row"><span class="lab" data-i18n="bk2">…of which overnight swap</span><span class="val">−13.85%</span></div>
-      <div class="row"><span class="lab" data-i18n="bk3">Validation (2020–2023)</span><span class="val">+3.88%</span></div>
-      <div class="row"><span class="lab" data-i18n="bk4">Validation with doubled costs</span><span class="val">−2.53%</span></div>
-      <div class="row"><span class="lab" data-i18n="bk5">Max drawdown, development</span><span class="val">−35.63%</span></div>
+      <div class="row"><span class="lab" data-i18n="bk1">Development net (2010–2020)</span><span class="val ltr-num" dir="ltr">−14.33%</span></div>
+      <div class="row"><span class="lab" data-i18n="bk2">…of which overnight swap</span><span class="val ltr-num" dir="ltr">−13.85%</span></div>
+      <div class="row"><span class="lab" data-i18n="bk3">Validation (2020–2023)</span><span class="val ltr-num" dir="ltr">+3.88%</span></div>
+      <div class="row"><span class="lab" data-i18n="bk4">Validation with doubled costs</span><span class="val ltr-num" dir="ltr">−2.53%</span></div>
+      <div class="row"><span class="lab" data-i18n="bk5">Max drawdown, development</span><span class="val ltr-num" dir="ltr">−35.63%</span></div>
     </div>
     <p class="verdict"><b data-i18n="bVerdictB">VERDICT: KILLED.</b> <span data-i18n="bVerdict">Slow overnight EURUSD holding is out — swap on the full nominal, not spread, is the dominant cost. No parameter rescue on the same data.</span></p>
   </section>
@@ -366,7 +370,7 @@
     <ul class="facts">
       <li><b data-i18n="p1b">Sun 27 Dec</b><span data-i18n="p1">Start when he wakes up and writes «استيقظت». Step by step, simulation only.</span></li>
       <li><b>27 &amp; 28 Dec · ~12:11</b><span data-i18n="p2">Practical training on the 27th, second-day report around midday on Monday 28 December.</span></li>
-      <li><b>€1,000 / €5</b><span data-i18n="p3">€1,000 virtual, €5 risk per trade (0.5%), one trade at a time, stop and target written before entry.</span></li>
+      <li><b class="ltr-num" dir="ltr">€1,000 / €5</b><span data-i18n="p3">€1,000 virtual, €5 risk per trade (0.5%), one trade at a time, stop and target written before entry.</span></li>
       <li><b data-i18n="p4b">Tue–Thu 16:00–18:30</b><span data-i18n="p4">EURUSD only, Madrid time, no major news. Avoid CPI/NFP 14:30, ECB 14:15, FOMC 20:00, weekends and overnight holding.</span></li>
       <li><b data-i18n="p5b">Real money: €0</b><span data-i18n="p5">No deposit until simulation proves net profit after costs and tax, with money that could be lost entirely.</span></li>
     </ul>
@@ -375,14 +379,14 @@
   <section id="money">
     <h2 data-i18n="moTitle">€10,000 A MONTH — THE ARITHMETIC</h2>
     <div class="kv">
-      <div class="row"><span class="lab" data-i18n="mo1">From €1,000 capital</span><span class="val">1,000%<span data-i18n="moPer">/month</span></span></div>
-      <div class="row"><span class="lab" data-i18n="mo2">From €100,000 capital</span><span class="val">10%<span data-i18n="moPer">/month</span></span></div>
-      <div class="row"><span class="lab" data-i18n="mo3">From €1,000,000 capital</span><span class="val">1%<span data-i18n="moPer">/month</span></span></div>
+      <div class="row"><span class="lab" data-i18n="mo1">From €1,000 capital</span><span class="val ltr-num" dir="ltr">1,000%<span data-i18n="moPer">/month</span></span></div>
+      <div class="row"><span class="lab" data-i18n="mo2">From €100,000 capital</span><span class="val ltr-num" dir="ltr">10%<span data-i18n="moPer">/month</span></span></div>
+      <div class="row"><span class="lab" data-i18n="mo3">From €1,000,000 capital</span><span class="val ltr-num" dir="ltr">1%<span data-i18n="moPer">/month</span></span></div>
     </div>
     <ul class="facts" style="margin-top:14px">
-      <li><b>1,000%</b><span data-i18n="mo1t">Impossible. No method does this month after month.</span></li>
-      <li><b>10%</b><span data-i18n="mo2t">Extremely dangerous. Chasing it risks the whole capital.</span></li>
-      <li><b>1%</b><span data-i18n="mo3t">Relatively realistic as an aim — still not guaranteed, and it needs the million first.</span></li>
+      <li><b class="ltr-num" dir="ltr">1,000%</b><span data-i18n="mo1t">Impossible. No method does this month after month.</span></li>
+      <li><b class="ltr-num" dir="ltr">10%</b><span data-i18n="mo2t">Extremely dangerous. Chasing it risks the whole capital.</span></li>
+      <li><b class="ltr-num" dir="ltr">1%</b><span data-i18n="mo3t">Relatively realistic as an aim — still not guaranteed, and it needs the million first.</span></li>
     </ul>
   </section>
 
@@ -447,7 +451,7 @@
       a1p:"US inflation and jobs data. The most dangerous minutes of the month.",
       a2p:"European Central Bank rate decision. EURUSD can jump both ways.",
       a3p:"US Federal Reserve decision, in the evening. We are already out by then.",
-      a4k:"WEEKENDS",a4p:"Forex markets are closed. Rest, review the week, prepare the next one.",
+      a4k:"WEEKENDS",weekendDays:"Sat–Sun",a4p:"Forex markets are closed. Rest, review the week, prepare the next one.",
       a5k:"OVERNIGHT",a5p:"Holding overnight costs swap every night and killed our first backtest. At the start: never.",
       rulesTitle:"SIMULATION RULES",
       rulesSub:"Simulation only. Real money stays at zero until the simulation proves net profit after spread, swap and tax.",
@@ -480,7 +484,7 @@
       a1p:"بيانات التضخم والوظائف الأمريكية. أخطر دقائق الشهر.",
       a2p:"قرار الفائدة للبنك المركزي الأوروبي. EURUSD قد يقفز في الاتجاهين.",
       a3p:"قرار الاحتياطي الفيدرالي الأمريكي مساءً. نكون قد خرجنا قبل ذلك.",
-      a4k:"عطلة نهاية الأسبوع",a4p:"أسواق الفوركس مغلقة. راحة، مراجعة الأسبوع، وتحضير الأسبوع القادم.",
+      a4k:"عطلة نهاية الأسبوع",weekendDays:"السبت–الأحد",a4p:"أسواق الفوركس مغلقة. راحة، مراجعة الأسبوع، وتحضير الأسبوع القادم.",
       a5k:"المبيت الليلي",a5p:"المبيت يكلف سواب كل ليلة وقتل أول اختبار لنا. في البداية: أبداً.",
       rulesTitle:"قواعد المحاكاة",
       rulesSub:"محاكاة فقط. المال الحقيقي يبقى صفراً حتى تثبت المحاكاة ربحاً صافياً بعد السبريد والسواب والضريبة.",
@@ -513,7 +517,7 @@
       a1p:"Inflación y empleo de EE. UU. Los minutos más peligrosos del mes.",
       a2p:"Decisión de tipos del Banco Central Europeo. El EURUSD puede saltar en ambas direcciones.",
       a3p:"Decisión de la Reserva Federal, por la noche. Para entonces ya estamos fuera.",
-      a4k:"FINES DE SEMANA",a4p:"El mercado forex está cerrado. Descansar, revisar la semana y preparar la siguiente.",
+      a4k:"FINES DE SEMANA",weekendDays:"Sáb–Dom",a4p:"El mercado forex está cerrado. Descansar, revisar la semana y preparar la siguiente.",
       a5k:"DE UN DÍA PARA OTRO",a5p:"Mantener de noche cuesta swap cada noche y mató nuestro primer backtest. Al principio: nunca.",
       rulesTitle:"REGLAS DE SIMULACIÓN",
       rulesSub:"Solo simulación. El dinero real se queda en cero hasta que la simulación demuestre beneficio neto tras spread, swap e impuestos.",
@@ -527,6 +531,7 @@
       logSub:"Cada predicción se escribe antes del resultado. Un acierto no prueba nada: solo una serie larga registrada es prueba.",
       logUp:"subida en una hora",logHit:"ACERTÓ — por poco",
       logNote:"La primera prueba, 26 de diciembre de 2026. Subió un poco y la predicción fue correcta, y sola no prueba nada. La serie continúa en simulación, operación a operación, contando cada resultado después de costes.",
+      "vTitle":"LA BÓVEDA DE DATOS","vSub":"Todo lo recogido sobre XTB desde el 26 de diciembre de 2026, en un solo lugar. Números exactos, incertidumbre etiquetada, sin señales y sin promesa de beneficio.","aTitle":"REALIDAD DE LA CUENTA","a1b":"no activada","a1":"La cuenta real de XTB existe pero no está activada y tiene 0,00 €. No se ha depositado nada.","a2b":"Sin botón Demo","a2":"Es lo esperado en España, no un fallo: las normas de la CNMV no permiten una demo CFD gratuita o simbólica para clientes minoristas españoles, ni siquiera si el cliente la pide.","a3b":"pierde","a3":"El propio centro de ayuda español de XTB advierte que el 79% de las cuentas CFD minoristas pierde dinero con este proveedor.","a4b":"Sin resolver","a4":"Las fuentes se contradicen sobre si el CFD está disponible para minoristas españoles o solo para profesionales. No suponemos que esté disponible.","a5b":"Nunca profesional","a5":"Nunca pedimos la clasificación profesional: puede eliminar la protección contra saldo negativo.","a6b":"Sin tocarla","a6":"Muse nunca entra en la cuenta, nunca se registra, nunca deposita y nunca pulsa comprar o vender. La guía es solo en simulación.","cTitle":"LOS COSTES DECIDEN PRIMERO","c1":"Los spreads de EURUSD y de los principales índices son de ~0,01% del valor nominal: la categoría más barata.","c2":"Los CFD de acciones, cripto y 24/7 cuestan 0,28–0,44% o más: unas 30–50 veces más, en términos relativos.","c3b":"Swap = nominal completo","c3":"El swap nocturno se cobra sobre el valor nominal completo, no sobre el margen: índices/oro en largo ~7–9% al año, petróleo ~16%, Bitcoin ~35,5%.","c4b":"~1% ida y vuelta","c4":"Conversión de divisa: acciones extranjeras reales ~0,5% en cada sentido, ~1% ida y vuelta. La conversión en CFD es ~0,5% solo del resultado.","c5b":"Tamaño mínimo","c5":"El tamaño mínimo de operación es la verdadera restricción. Si rompe el límite de riesgo de 5 €, la decisión es no operar.","mTitle":"CORRECCIÓN DE MÁRGENES · 24 DIC 2026","mSub":"De la tabla de márgenes de XTB España fechada el 24 de diciembre de 2026 (minorista). La tabla de márgenes y el ticket de la app valen más que las páginas comerciales de instrumentos.","m1":"Todos los instrumentos .24H7 listados tienen un margen minorista del 20%, no el 50% (1:2) que muestra la página del instrumento ANTH.24H7. Más apalancamiento del que sugiere la página, no más protección.","m2":"El margen de SPA35 es del 10% (1:10); el de US500, del 5% (1:20).","m3b":"Multiplicadores","m3":"US500: nivel del índice × 50 $ por lote, mínimo 0,01. SPA35: nivel × 10 € por lote, mínimo 0,005.","m4b":"Cobertura = ambas patas","m4":"Las posiciones cubiertas ahora bloquean la suma del margen de ambas patas. El vacío de un solo margen está cerrado para posiciones nuevas.","m5":"Ejercicio: el US500 mínimo con un stop del 0,5% arriesga ~3,5R. No operar.","m6":"Ejercicio: el tamaño encaja, pero el punto de equilibrio exige ~55% intradía y 57% tras una noche. Sin ventaja probada: no operar.","m7":"Ejercicio: solo el spread se come ~0,89R de un objetivo del 0,5%. No operar.","tTitle":"LA VERDAD DEL 70–80%","t1b":"Fabricada","t1":"Una tasa de acierto del 70–80% se fabrica con un objetivo diminuto y un stop enorme. Un paseo aleatorio la da gratis, con esperanza negativa tras el spread.","t2":"EURUSD al 80%: las ganancias pagan +1,17 € y las pérdidas cuestan −5,08 €. La esperanza es −0,08 € por operación. Ganar a menudo, perder dinero.","t3":"La evidencia seria sobre la precisión direccional real está en torno al 49–54%, muy lejos del 70–80%.","t4":"El objetivo real es una esperanza neta positiva tras spread, swap, conversión, deslizamiento e impuestos, no solo la tasa de acierto.","t5":"Con el impuesto español del ahorro del 19%, si las pérdidas no pueden compensarse, solo el punto de equilibrio sube a ~55,2%.","t6":"Probar una ventaja real del 55% exige ~783 predicciones independientes. 20–30 solo enseñan el proceso.","bTitle":"PRIMER BACKTEST — ELIMINADO","bSub":"EURUSD SMA20/50 prerregistrado con tipos de referencia diarios del BCE, 2010–2026, con costes completos de XTB. Reglas congeladas antes de tocar los datos.","bk1":"Neto de desarrollo (2010–2020)","bk2":"…del que swap nocturno","bk3":"Validación (2020–2023)","bk4":"Validación con costes duplicados","bk5":"Máxima caída, desarrollo","bVerdictB":"VEREDICTO: ELIMINADO.","bVerdict":"Mantener EURUSD lento de un día para otro queda fuera: el swap sobre el nominal completo, no el spread, es el coste dominante. Nada de rescatar parámetros con los mismos datos.","pTitle":"EL PLAN","p1b":"Dom 27 dic","p1":"Empieza cuando se despierte y escriba «استيقظت». Paso a paso, solo simulación.","p2":"Entrenamiento práctico el 27 y reporte del segundo día hacia el mediodía del lunes 28 de diciembre.","p3":"1.000 € virtuales, 5 € de riesgo por operación (0,5%), una operación cada vez, stop y objetivo escritos antes de entrar.","p4b":"Mar–Jue 16:00–18:30","p4":"Solo EURUSD, hora de Madrid, sin noticias importantes. Evitar CPI/NFP 14:30, BCE 14:15, FOMC 20:00, fines de semana y mantener de noche.","p5b":"Dinero real: 0 €","p5":"Sin depósito hasta que la simulación demuestre beneficio neto tras costes e impuestos, y con dinero que se pueda perder por completo.","moTitle":"10.000 € AL MES — LA ARITMÉTICA","mo1":"Desde 1.000 € de capital","mo2":"Desde 100.000 € de capital","mo3":"Desde 1.000.000 € de capital","moPer":"/mes","mo1t":"Imposible. Ningún método hace esto mes tras mes.","mo2t":"Extremadamente peligroso. Perseguirlo arriesga todo el capital.","mo3t":"Relativamente realista como objetivo, aun así no garantizado, y primero hace falta el millón.","lTitle":"SIN ATAJO RÁPIDO","l1b":"Referidos terminados","l1":"El programa de referidos ha terminado. No hay ingreso rápido por referidos.","l2b":"Prohibición de la CNMV","l2":"La CNMV prohíbe los incentivos CFD y las recompensas por cliente para tráfico minorista español.","l3":"XTB Partnerships es solo una vía más larga: necesita aceptación, una audiencia real y un modelo conforme; el pago por cliente no está permitido para tráfico de España.","gTitle":"PUERTAS DE SEGURIDAD Y ESTADO","g1b":"Nunca compartas","g1":"XTB nunca pide tu contraseña, códigos de un solo uso, datos de tarjeta, AnyDesk ni una transferencia. Los grupos privados de señales de WhatsApp/Telegram que prometen grandes beneficios son una estafa clásica.","g2b":"Verifica","g2":"Escribe xtb.com tú mismo o usa la app oficial. Comprueba cualquier «XTB» que te contacte en el registro de la CNMV.","g3b":"Puerta de estado","g3":"No operar si has dormido menos de 6 horas, si la ira / el deseo de revancha / la urgencia por dinero están en 6+ de 10, con dos pérdidas en un día, −2R en un día o −5R en una semana.","g4b":"Tras una pérdida","g4":"15 minutos sin nueva entrada y escribe el motivo. El tamaño nunca aumenta tras una pérdida ni tras una racha ganadora.","uTitle":"AÚN DESCONOCIDO","u1":"Si el CFD está realmente disponible en esta cuenta minorista en España: las fuentes se contradicen.","u2":"El spread, el swap y el margen exactos en el ticket de la app para cada instrumento: decide el ticket, no las páginas comerciales.","u3":"La residencia fiscal, la casilla exacta para CFD y derechos fraccionarios, y el país de custodia de XTB para el Modelo 720.","u4":"Si las probabilidades de Muse superan el azar: una predicción no prueba nada; decide una serie larga registrada.","u5":"Las opciones en XTB España son solo de compra: no se vende prima, así que las estrategias de opciones de alta tasa de acierto habituales no existen aquí.",
       footer:"Z XTB es una página privada de aprendizaje para simular en XTB. Sin precios en vivo, sin señales, sin acceso a la cuenta y sin promesa de beneficio. La mayoría de cuentas CFD minoristas pierde dinero: por eso empezamos con simulación."},
     fr:{madridTime:"HEURE DE MADRID",settings:"RÉGLAGES",language:"Langue",hacker:"Mode hacker",
       tagline:"Ma galaxie privée de trading. Un axe, des veines électroniques bleues et les bonnes heures pour trader en simulation sur XTB.",
@@ -546,7 +551,7 @@
       a1p:"Inflation et emploi américains. Les minutes les plus dangereuses du mois.",
       a2p:"Décision de taux de la Banque centrale européenne. L'EURUSD peut sauter dans les deux sens.",
       a3p:"Décision de la Réserve fédérale, le soir. Nous sommes déjà sortis.",
-      a4k:"WEEK-ENDS",a4p:"Le forex est fermé. Repos, bilan de la semaine, préparation de la suivante.",
+      a4k:"WEEK-ENDS",weekendDays:"Sam–Dim",a4p:"Le forex est fermé. Repos, bilan de la semaine, préparation de la suivante.",
       a5k:"LA NUIT",a5p:"Garder une position la nuit coûte du swap chaque nuit et a tué notre premier backtest. Au début : jamais.",
       rulesTitle:"RÈGLES DE SIMULATION",
       rulesSub:"Simulation uniquement. L'argent réel reste à zéro jusqu'à ce que la simulation prouve un profit net après spread, swap et impôt.",
@@ -560,6 +565,7 @@
       logSub:"Chaque prédiction est écrite avant le résultat. Un seul succès ne prouve rien — seule une longue série enregistrée est une preuve.",
       logUp:"hausse en une heure",logHit:"JUSTE — de peu",
       logNote:"Le premier test, le 26 décembre 2026. Il est monté un peu et la prédiction était juste — et seule, elle ne prouve rien. La série continue en simulation, trade après trade, chaque résultat compté après les coûts.",
+      "vTitle":"LE COFFRE DE DONNÉES","vSub":"Tout ce qui a été recueilli sur XTB depuis le 26 décembre 2026, au même endroit. Chiffres exacts, incertitude étiquetée, aucun signal et aucune promesse de profit.","aTitle":"RÉALITÉ DU COMPTE","a1b":"non activé","a1":"Le compte XTB réel existe mais n'est pas activé et contient 0,00 €. Rien n'a été déposé.","a2b":"Pas de bouton Démo","a2":"C'est normal en Espagne, pas une panne : les règles de la CNMV n'autorisent pas de démo CFD gratuite ou symbolique pour les clients de détail espagnols, même si le client la demande.","a3b":"perdent","a3":"Le centre d'aide espagnol de XTB avertit lui-même que 79% des comptes CFD de détail perdent de l'argent chez ce fournisseur.","a4b":"Non tranché","a4":"Les sources se contredisent : le CFD est-il disponible pour les clients de détail espagnols ou seulement pour les professionnels ? Nous ne supposons pas qu'il l'est.","a5b":"Jamais professionnel","a5":"Nous ne demandons jamais la classification professionnelle : elle peut supprimer la protection contre le solde négatif.","a6b":"Sans y toucher","a6":"Muse n'entre jamais dans le compte, ne s'inscrit jamais, ne dépose jamais et n'appuie jamais sur acheter ou vendre. L'accompagnement est en simulation uniquement.","cTitle":"LES COÛTS DÉCIDENT D'ABORD","c1":"Les spreads EURUSD et des grands indices sont d'environ 0,01% de la valeur nominale : la catégorie la moins chère.","c2":"Les CFD actions, crypto et 24/7 coûtent 0,28–0,44% ou plus : environ 30 à 50 fois plus, en relatif.","c3b":"Swap = nominal complet","c3":"Le swap de nuit est facturé sur la valeur nominale complète, pas sur la marge : indices/or en long environ 7–9% par an, pétrole environ 16%, Bitcoin environ 35,5%.","c4b":"~1% aller-retour","c4":"Conversion de devise : actions étrangères réelles environ 0,5% dans chaque sens, environ 1% aller-retour. La conversion CFD vaut environ 0,5% du résultat seulement.","c5b":"Taille minimale","c5":"La taille minimale du trade est la vraie contrainte. Si elle casse la limite de risque de 5 €, la décision est de ne pas trader.","mTitle":"CORRECTION DES MARGES · 24 DÉC 2026","mSub":"D'après le tableau des marges XTB Espagne daté du 24 décembre 2026 (détail). Le tableau des marges et le ticket de l'app comptent plus que les pages commerciales des instruments.","m1":"Tous les instruments .24H7 listés ont une marge de détail de 20%, pas les 50% (1:2) affichés sur la page de l'instrument ANTH.24H7. Plus de levier que la page ne le suggère, pas plus de protection.","m2":"La marge SPA35 est de 10% (1:10) ; celle de l'US500 de 5% (1:20).","m3b":"Multiplicateurs","m3":"US500 : niveau de l'indice × 50 $ par lot, minimum 0,01. SPA35 : niveau × 10 € par lot, minimum 0,005.","m4b":"Couverture = les deux jambes","m4":"Les positions couvertes bloquent désormais la somme des marges des deux jambes. La faille de la marge unique est fermée pour les nouvelles positions.","m5":"Exercice : l'US500 minimum avec un stop de 0,5% risque environ 3,5R. Pas de trade.","m6":"Exercice : la taille convient, mais le seuil de rentabilité exige environ 55% en intraday, 57% après une nuit. Aucun avantage prouvé : pas de trade.","m7":"Exercice : le spread seul mange environ 0,89R d'un objectif de 0,5%. Pas de trade.","tTitle":"LA VÉRITÉ DES 70–80%","t1b":"Fabriqué","t1":"Un taux de réussite de 70–80% se fabrique avec un objectif minuscule et un stop énorme. Une marche aléatoire le donne gratuitement, avec une espérance négative après le spread.","t2":"EURUSD à 80% : les gains paient +1,17 €, les pertes coûtent −5,08 €. L'espérance est de −0,08 € par trade. Gagner souvent, perdre de l'argent.","t3":"Les preuves sérieuses sur la précision directionnelle réelle se situent autour de 49–54%, très loin des 70–80%.","t4":"Le vrai objectif est une espérance nette positive après spread, swap, conversion, slippage et impôt, pas le seul taux de réussite.","t5":"Avec l'impôt espagnol sur l'épargne de 19%, si les pertes ne peuvent pas être compensées, le seul seuil de rentabilité monte à environ 55,2%.","t6":"Prouver un vrai avantage de 55% demande environ 783 prédictions indépendantes. 20 à 30 ne font qu'enseigner le processus.","bTitle":"PREMIER BACKTEST — ÉLIMINÉ","bSub":"EURUSD SMA20/50 pré-enregistré sur les taux de référence quotidiens de la BCE, 2010–2026, avec les coûts XTB complets. Règles gelées avant de toucher aux données.","bk1":"Net de développement (2010–2020)","bk2":"…dont swap de nuit","bk3":"Validation (2020–2023)","bk4":"Validation avec coûts doublés","bk5":"Drawdown maximal, développement","bVerdictB":"VERDICT : ÉLIMINÉ.","bVerdict":"Garder l'EURUSD lent la nuit est exclu : le swap sur le nominal complet, pas le spread, est le coût dominant. Pas de sauvetage par les paramètres sur les mêmes données.","pTitle":"LE PLAN","p1b":"Dim 27 déc","p1":"Début quand il se réveille et écrit «استيقظت». Étape par étape, simulation uniquement.","p2":"Entraînement pratique le 27, rapport du deuxième jour vers midi le lundi 28 décembre.","p3":"1 000 € virtuels, 5 € de risque par trade (0,5%), un seul trade à la fois, stop et objectif écrits avant l'entrée.","p4b":"Mar–Jeu 16:00–18:30","p4":"EURUSD uniquement, heure de Madrid, sans nouvelle majeure. Éviter CPI/NFP 14:30, BCE 14:15, FOMC 20:00, les week-ends et la nuit.","p5b":"Argent réel : 0 €","p5":"Aucun dépôt tant que la simulation ne prouve pas un profit net après coûts et impôt, et avec de l'argent qui peut être perdu entièrement.","moTitle":"10 000 € PAR MOIS — L'ARITHMÉTIQUE","mo1":"Avec 1 000 € de capital","mo2":"Avec 100 000 € de capital","mo3":"Avec 1 000 000 € de capital","moPer":"/mois","mo1t":"Impossible. Aucune méthode ne fait cela mois après mois.","mo2t":"Extrêmement dangereux. Le poursuivre risque tout le capital.","mo3t":"Relativement réaliste comme objectif, toujours pas garanti, et il faut d'abord le million.","lTitle":"AUCUNE FAILLE RAPIDE","l1b":"Parrainages terminés","l1":"Le programme de parrainage est terminé. Aucun revenu rapide par parrainage.","l2b":"Interdiction CNMV","l2":"La CNMV interdit les incitations CFD et les récompenses par client pour le trafic de détail espagnol.","l3":"XTB Partnerships n'est qu'une voie plus longue : il faut une acceptation, un vrai public et un modèle conforme ; le paiement par client n'est pas autorisé pour le trafic d'Espagne.","gTitle":"PORTES DE SÉCURITÉ ET D'ÉTAT","g1b":"Ne jamais partager","g1":"XTB ne demande jamais ton mot de passe, des codes à usage unique, des données de carte, AnyDesk ou un virement. Les groupes privés de signaux WhatsApp/Telegram promettant de gros profits sont une arnaque classique.","g2b":"Vérifier","g2":"Tape xtb.com toi-même ou utilise l'app officielle. Vérifie tout « XTB » qui te contacte dans le registre de la CNMV.","g3b":"Porte d'état","g3":"Pas de trade si sommeil de moins de 6 heures, colère / envie de revanche / urgence d'argent à 6+ sur 10, deux pertes dans la journée, −2R dans la journée ou −5R dans la semaine.","g4b":"Après une perte","g4":"15 minutes sans nouvelle entrée, écris la raison. La taille n'augmente jamais après une perte ni après une série gagnante.","uTitle":"ENCORE INCONNU","u1":"Si le CFD est réellement disponible sur ce compte de détail en Espagne : les sources se contredisent.","u2":"Le spread, le swap et la marge exacts sur le ticket de l'app pour chaque instrument : c'est le ticket qui décide, pas les pages commerciales.","u3":"La résidence fiscale, la case exacte pour les CFD et les droits fractionnés, et le pays de conservation XTB pour le Modelo 720.","u4":"Si les probabilités de Muse battent le hasard : une prédiction ne prouve rien ; une longue série enregistrée décide.","u5":"Les options sur XTB Espagne sont en achat uniquement : pas de vente de prime, donc les stratégies d'options à haut taux de réussite habituelles n'existent pas ici.",
       footer:"Z XTB est une page privée d'apprentissage pour la simulation sur XTB. Pas de prix en direct, pas de signaux, pas d'accès au compte et aucune promesse de profit. La plupart des comptes CFD de détail perdent de l'argent — c'est exactement pour cela que nous commençons par la simulation."}
   };
   var lang = "en";
@@ -611,7 +617,9 @@
             text:(+parts.hour%24<10?"0":"")+(+parts.hour%24)+":"+parts.minute+":"+parts.second};
   }
   function fmtDur(sec){
-    sec = Math.max(0, Math.floor(sec));
+    /* ceil (minus float dust): remaining time must not read 00:00:00
+       during the last second before the window closes/opens */
+    sec = Math.max(0, Math.ceil(sec - 1e-6));
     var d = Math.floor(sec/86400), h = Math.floor(sec%86400/3600), m = Math.floor(sec%3600/60), s = sec%60;
     function p(n){ return (n<10?"0":"")+n; }
     return (d>0 ? d+"d " : "") + p(h)+":"+p(m)+":"+p(s);
