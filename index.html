@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Z XTB</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --green:#2bff62; --green-dim:#17c94a; --green-soft:#7dff9e; --green-faint:rgba(43,255,98,.55);
+    --red:#ff2a2a; --blue:#19b6ff; --blue-deep:#0057ff;
+    --panel:rgba(0,12,4,.78); --line:rgba(43,255,98,.35);
+    --mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:#000;color:var(--green);font-family:var(--sans);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  #rain{position:fixed;inset:0;z-index:0;opacity:.34;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 18px 56px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;
+    padding:12px 2px;background:linear-gradient(#000 78%,transparent);
+  }
+  .brand{font-family:var(--mono);font-weight:700;letter-spacing:.14em;font-size:15px;color:var(--green)}
+  .brand b{font-size:20px;text-shadow:0 0 12px rgba(43,255,98,.9)}
+  .top-clock{margin-inline-start:auto;font-family:var(--mono);font-size:13px;color:var(--green-soft);text-align:end}
+  .top-clock small{display:block;font-size:10px;letter-spacing:.18em;color:var(--green-faint)}
+  .burger{
+    width:44px;height:44px;flex:0 0 auto;display:grid;place-content:center;gap:5px;
+    background:rgba(0,20,6,.7);border:1px solid var(--line);border-radius:10px;cursor:pointer;
+  }
+  .burger span{display:block;width:18px;height:2px;background:var(--green);box-shadow:0 0 6px rgba(43,255,98,.8);transition:.25s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ---------- settings ---------- */
+  .settings{
+    position:absolute;top:64px;inset-inline-end:18px;z-index:30;width:min(300px,calc(100vw - 36px));
+    background:rgba(0,10,3,.96);border:1px solid var(--line);border-radius:14px;padding:16px;
+    box-shadow:0 0 34px rgba(43,255,98,.22);display:none;
+  }
+  .settings.open{display:block}
+  .settings h3{margin:0 0 4px;font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--green)}
+  .settings p{margin:0 0 12px;font-size:12px;color:var(--green-faint)}
+  .lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .lang-btn,.toggle-btn{
+    min-height:44px;padding:10px;border-radius:10px;cursor:pointer;font-family:var(--mono);font-size:13px;
+    background:rgba(0,30,10,.55);color:var(--green);border:1px solid var(--line);
+  }
+  .lang-btn.active{background:rgba(43,255,98,.18);border-color:var(--green);box-shadow:0 0 14px rgba(43,255,98,.35) inset}
+  .toggle-btn{width:100%;display:flex;justify-content:space-between;align-items:center}
+  .toggle-btn .state{color:var(--green-soft);font-weight:700}
+
+  /* ---------- hero / galaxy ---------- */
+  .hero{text-align:center;padding:8px 0 0}
+  h1{
+    margin:6px 0 2px;color:var(--red);font-family:var(--mono);font-weight:800;
+    font-size:clamp(44px,10vw,84px);letter-spacing:.08em;line-height:1;
+    text-shadow:0 0 22px rgba(255,42,42,.55),0 0 60px rgba(255,42,42,.25);
+  }
+  .tagline{margin:0 auto;max-width:560px;color:var(--green-soft);font-size:15px;line-height:1.55}
+  .stage{position:relative;width:min(680px,94vw);aspect-ratio:1;margin:6px auto 0}
+  #galaxy{position:absolute;inset:0;width:100%;height:100%}
+  .veins{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .axis{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:clamp(104px,24vw,148px);aspect-ratio:1;border-radius:50%;
+    display:grid;place-content:center;text-align:center;
+    background:radial-gradient(circle at 50% 42%,rgba(90,200,255,.95),rgba(0,110,255,.75) 42%,rgba(0,20,80,.9) 72%,rgba(0,0,0,.95));
+    border:2px solid rgba(120,220,255,.9);
+    box-shadow:0 0 44px rgba(25,182,255,.85),0 0 110px rgba(0,87,255,.55),inset 0 0 34px rgba(160,230,255,.75);
+    animation:pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 38px rgba(25,182,255,.8),0 0 96px rgba(0,87,255,.5),inset 0 0 30px rgba(160,230,255,.7)}50%{box-shadow:0 0 58px rgba(25,182,255,1),0 0 140px rgba(0,87,255,.7),inset 0 0 44px rgba(190,240,255,.95)}}
+  .axis .z{font-family:var(--mono);font-weight:800;font-size:clamp(52px,12vw,76px);line-height:.95;color:var(--green);text-shadow:0 0 18px rgba(43,255,98,1),0 0 44px rgba(43,255,98,.6)}
+  .axis small{font-family:var(--mono);font-size:10px;letter-spacing:.34em;color:var(--green)}
+  .chip{
+    position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
+    font-family:var(--mono);font-size:12px;font-weight:700;color:var(--green);
+    background:rgba(0,14,5,.88);border:1px solid var(--line);border-radius:999px;padding:7px 12px;
+    box-shadow:0 0 16px rgba(25,182,255,.35);
+  }
+  .chip small{display:block;font-size:9px;letter-spacing:.16em;color:var(--green-faint);font-weight:400;text-align:center}
+
+  /* ---------- panels ---------- */
+  .status{
+    margin:-8px auto 0;max-width:760px;background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:20px;text-align:center;backdrop-filter:blur(3px);
+    box-shadow:0 0 30px rgba(43,255,98,.14);
+  }
+  .status .label{font-family:var(--mono);font-size:11px;letter-spacing:.26em;color:var(--green-faint)}
+  .big-clock{font-family:var(--mono);font-weight:800;font-size:clamp(40px,9vw,64px);line-height:1.1;color:var(--green);text-shadow:0 0 20px rgba(43,255,98,.65)}
+  .status-line{font-size:17px;font-weight:700;color:var(--green-soft);margin:4px 0 2px}
+  .countdown{font-family:var(--mono);font-size:14px;color:var(--green)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);margin-inline-end:8px;vertical-align:1px}
+  .dot.off{background:transparent;border:2px solid var(--green-dim);box-shadow:none}
+
+  section{margin-top:44px}
+  h2{
+    color:var(--red);font-family:var(--mono);font-size:clamp(26px,6vw,38px);letter-spacing:.05em;
+    margin:0 0 6px;text-shadow:0 0 18px rgba(255,42,42,.45);
+  }
+  .sub{color:var(--green-faint);margin:0 0 18px;font-size:14px;line-height:1.55;max-width:680px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(3px)}
+  .card .k{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--green-faint)}
+  .card .v{font-family:var(--mono);font-size:26px;font-weight:800;color:var(--green);margin:6px 0 4px;text-shadow:0 0 14px rgba(43,255,98,.5)}
+  .card p{margin:0;color:var(--green-soft);font-size:14px;line-height:1.55}
+  .card.primary{border-color:rgba(25,182,255,.65);box-shadow:0 0 26px rgba(25,182,255,.25)}
+  ul.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  ul.rules li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--green-soft);font-size:15px;line-height:1.55}
+  ul.rules b{display:block;font-family:var(--mono);color:var(--green);font-size:17px;margin-bottom:5px}
+  .log{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .log .row{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font-family:var(--mono)}
+  .log .pair{font-size:15px;color:var(--green-soft)}
+  .log .pair b{color:var(--green);font-size:18px}
+  .log p{color:var(--green-soft);line-height:1.6;font-size:15px;margin:12px 0 0}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:var(--green-faint);font-size:13px;line-height:1.65;text-align:center}
+  footer .z{font-family:var(--mono);font-weight:800;color:var(--green);font-size:18px}
+  @media (max-width:560px){ .chip{font-size:11px;padding:6px 9px} .top-clock{display:none} .burger{margin-inline-start:auto} }
+  @media (prefers-reduced-motion:reduce){ .axis{animation:none} html{scroll-behavior:auto} }
+
+  /* ---------- code lock ---------- */
+  body.locked{overflow:hidden}
+  body.locked .wrap{display:none}
+  body.locked #rain{opacity:.55}
+  .lock{
+    position:fixed;inset:0;z-index:100;display:none;place-items:center;overflow-y:auto;
+    padding:24px 18px;background:radial-gradient(circle at 50% 38%,rgba(0,40,90,.38),rgba(0,0,0,.78) 62%,rgba(0,0,0,.92));
+  }
+  body.locked .lock{display:grid}
+  .lock-box{width:min(420px,100%);text-align:center;padding:8px 0}
+  .lock-core{
+    position:relative;width:132px;aspect-ratio:1;margin:0 auto 14px;border-radius:50%;
+    display:grid;place-content:center;
+    background:radial-gradient(circle at 50% 42%,rgba(90,200,255,.95),rgba(0,110,255,.75) 42%,rgba(0,20,80,.9) 72%,rgba(0,0,0,.95));
+    border:2px solid rgba(120,220,255,.9);
+    box-shadow:0 0 44px rgba(25,182,255,.85),0 0 110px rgba(0,87,255,.55),inset 0 0 34px rgba(160,230,255,.75);
+    animation:pulse 3.2s ease-in-out infinite;
+  }
+  .lock-core::before,.lock-core::after{
+    content:"";position:absolute;inset:-26px;border-radius:50%;
+    border:1px solid rgba(25,182,255,.35);pointer-events:none;
+  }
+  .lock-core::after{inset:-52px;border-color:rgba(25,182,255,.16)}
+  .lock-core .z{font-family:var(--mono);font-weight:800;font-size:68px;line-height:.95;color:var(--green);text-shadow:0 0 18px rgba(43,255,98,1),0 0 44px rgba(43,255,98,.6)}
+  .lock-core small{font-family:var(--mono);font-size:10px;letter-spacing:.34em;color:var(--green)}
+  .lock-title{
+    margin:26px 0 6px;color:var(--red);font-family:var(--mono);font-weight:800;
+    font-size:clamp(34px,9vw,52px);letter-spacing:.08em;line-height:1.05;
+    text-shadow:0 0 22px rgba(255,42,42,.55),0 0 60px rgba(255,42,42,.25);
+  }
+  .lock-sub{margin:0 auto 20px;max-width:380px;color:var(--green-soft);font-size:15px;line-height:1.55}
+  .lock-form{
+    background:rgba(0,12,4,.86);border:1px solid var(--line);border-radius:18px;
+    padding:20px;text-align:start;box-shadow:0 0 34px rgba(43,255,98,.2);backdrop-filter:blur(3px);
+  }
+  .lock-form.shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}55%{transform:translateX(8px)}80%{transform:translateX(-4px)}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--green-faint);margin-bottom:7px}
+  .field input{
+    width:100%;min-height:50px;padding:12px 14px;border-radius:11px;
+    background:rgba(0,30,10,.55);border:1px solid var(--line);color:var(--green);
+    font-family:var(--mono);font-size:18px;letter-spacing:.24em;outline:none;
+  }
+  .field input:focus{border-color:var(--green);box-shadow:0 0 16px rgba(43,255,98,.4)}
+  .lock-btn{
+    width:100%;min-height:52px;padding:13px;border-radius:11px;cursor:pointer;
+    background:rgba(43,255,98,.16);border:1px solid var(--green);color:var(--green);
+    font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:.18em;
+    box-shadow:0 0 18px rgba(43,255,98,.3) inset;
+  }
+  .lock-btn:active{background:rgba(43,255,98,.3)}
+  .lock-msg{min-height:22px;margin:12px 0 0;text-align:center;color:var(--green-soft);font-family:var(--mono);font-size:13px;line-height:1.5}
+  .lock-note{margin:18px auto 0;max-width:380px;color:var(--green-faint);font-size:12.5px;line-height:1.6}
+  .settings .sec{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+  .settings .field{margin-bottom:10px}
+  .settings .field input{min-height:44px;font-size:15px;padding:10px 12px}
+  .settings .row-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .settings .row-btns .toggle-btn{justify-content:center;text-align:center}
+  .settings .full-btn{margin-top:8px;justify-content:center;text-align:center}
+  .settings-msg{min-height:20px;margin:10px 0 0;color:var(--green-soft);font-family:var(--mono);font-size:12px;line-height:1.5}
+  @media (prefers-reduced-motion:reduce){ .lock-core{animation:none} .lock-form.shake{animation:none} }
+</style>
+</head>
+<body class="locked">
+<noscript><style>body.locked{overflow:auto}body.locked .wrap{display:block}body.locked .lock{display:none}</style></noscript>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-box">
+    <div class="lock-core" aria-hidden="true"><div><div class="z">Z</div><small>XTB</small></div></div>
+    <div class="lock-title" id="lockTitle">ACCESS CODE</div>
+    <p class="lock-sub" id="lockSub">Enter your code to open your galaxy.</p>
+    <form class="lock-form" id="lockForm" autocomplete="off">
+      <div class="field">
+        <label for="lockCode" data-i18n="codeLabel">YOUR CODE</label>
+        <input id="lockCode" type="password" inputmode="text" autocomplete="current-password" />
+      </div>
+      <div class="field" id="confirmField" hidden>
+        <label for="lockConfirm" data-i18n="confirmLabel">REPEAT THE CODE</label>
+        <input id="lockConfirm" type="password" autocomplete="new-password" />
+      </div>
+      <button class="lock-btn" id="lockBtn" type="submit">UNLOCK</button>
+      <p class="lock-msg" id="lockMsg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="lock-note" data-i18n="lockNote">This is a privacy screen against curious eyes, not real security: anyone who can open the page code can bypass it. Never use a code you use elsewhere, and do not store real secrets behind it.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><b>Z</b> XTB</div>
+    <div class="top-clock"><small data-i18n="madridTime">MADRID TIME</small><span id="topClock">--:--:--</span></div>
+    <button class="burger" id="burger" aria-label="Settings" aria-expanded="false" aria-controls="settings">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="settings" id="settings" role="dialog" aria-label="Settings">
+    <h3 data-i18n="settings">SETTINGS</h3>
+    <p data-i18n="language">Language</p>
+    <div class="lang-grid">
+      <button class="lang-btn active" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="ar">العربية</button>
+      <button class="lang-btn" data-lang="es">Español</button>
+      <button class="lang-btn" data-lang="fr">Français</button>
+    </div>
+    <button class="toggle-btn" id="hackerToggle" aria-pressed="true">
+      <span data-i18n="hacker">Hacker mode</span><span class="state" id="hackerState">ON</span>
+    </button>
+    <div class="sec">
+      <h3 data-i18n="codeTitle">ACCESS CODE</h3>
+      <p data-i18n="codeSub">Change or remove the code that guards this page on this device.</p>
+      <div class="field">
+        <label for="curCode" data-i18n="currentLabel">CURRENT CODE</label>
+        <input id="curCode" type="password" autocomplete="current-password" />
+      </div>
+      <div class="field">
+        <label for="newCode" data-i18n="newLabel">NEW CODE</label>
+        <input id="newCode" type="password" autocomplete="new-password" />
+      </div>
+      <div class="field">
+        <label for="newConfirm" data-i18n="confirmLabel">REPEAT THE CODE</label>
+        <input id="newConfirm" type="password" autocomplete="new-password" />
+      </div>
+      <div class="row-btns">
+        <button class="toggle-btn" id="changeCodeBtn" type="button"><span data-i18n="changeBtn">CHANGE</span></button>
+        <button class="toggle-btn" id="removeCodeBtn" type="button"><span data-i18n="removeBtn">REMOVE</span></button>
+      </div>
+      <button class="toggle-btn full-btn" id="lockNowBtn" type="button"><span data-i18n="lockNowBtn">LOCK NOW</span></button>
+      <p class="settings-msg" id="settingsMsg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Z XTB</h1>
+    <p class="tagline" data-i18n="tagline">My private trading galaxy. One axis, blue electronic veins, and the good hours for simulation trades on XTB.</p>
+
+    <div class="stage" aria-hidden="true">
+      <canvas id="galaxy"></canvas>
+      <svg class="veins" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <g fill="none" stroke="#19b6ff" stroke-width="0.45" opacity="0.85">
+          <path id="v1" d="M50 50 L34 38 L22 38 L13 27"/>
+          <path id="v2" d="M50 50 L66 38 L78 38 L87 27"/>
+          <path id="v3" d="M50 50 L33 62 L21 62 L12 73"/>
+          <path id="v4" d="M50 50 L67 62 L79 62 L88 73"/>
+          <path id="v5" d="M50 50 L50 30 L50 14"/>
+          <path id="v6" d="M50 50 L50 70 L50 86"/>
+        </g>
+        <g fill="#19b6ff">
+          <circle cx="34" cy="38" r="0.9"/><circle cx="66" cy="38" r="0.9"/>
+          <circle cx="33" cy="62" r="0.9"/><circle cx="67" cy="62" r="0.9"/>
+          <circle cx="22" cy="38" r="0.7"/><circle cx="78" cy="38" r="0.7"/>
+          <circle cx="21" cy="62" r="0.7"/><circle cx="79" cy="62" r="0.7"/>
+        </g>
+        <g fill="#bfefff">
+          <circle r="1.05"><animateMotion dur="2.6s" repeatCount="indefinite" path="M50 50 L34 38 L22 38 L13 27"/></circle>
+          <circle r="1.05"><animateMotion dur="3.1s" begin="0.7s" repeatCount="indefinite" path="M50 50 L66 38 L78 38 L87 27"/></circle>
+          <circle r="1.05"><animateMotion dur="2.9s" begin="1.2s" repeatCount="indefinite" path="M50 50 L33 62 L21 62 L12 73"/></circle>
+          <circle r="1.05"><animateMotion dur="3.4s" begin="0.4s" repeatCount="indefinite" path="M50 50 L67 62 L79 62 L88 73"/></circle>
+          <circle r="0.9"><animateMotion dur="2.2s" begin="1.6s" repeatCount="indefinite" path="M50 50 L50 30 L50 14"/></circle>
+          <circle r="0.9"><animateMotion dur="2.4s" begin="0.9s" repeatCount="indefinite" path="M50 50 L50 70 L50 86"/></circle>
+        </g>
+      </svg>
+      <div class="axis"><div><div class="z">Z</div><small>XTB</small></div></div>
+      <div class="chip" style="left:13%;top:27%">EURUSD<small data-i18n="chipMain">MAIN PAIR</small></div>
+      <div class="chip" style="left:87%;top:27%">16:00–18:30<small data-i18n="chipWindow">WINDOW</small></div>
+      <div class="chip" style="left:12%;top:73%"><span data-i18n="chipDays">Tue–Thu</span><small data-i18n="chipDaysSub">BEST DAYS</small></div>
+      <div class="chip" style="left:88%;top:73%">€1,000<small data-i18n="chipSim">SIMULATION</small></div>
+    </div>
+
+    <div class="status">
+      <div class="label" data-i18n="madridNow">MADRID NOW · EUROPE/MADRID</div>
+      <div class="big-clock" id="bigClock">--:--:--</div>
+      <div class="status-line"><span class="dot off" id="statusDot"></span><span id="statusText">…</span></div>
+      <div class="countdown" id="countdown"></div>
+    </div>
+  </div>
+
+  <section>
+    <h2 data-i18n="windowsTitle">GOOD TRADE HOURS</h2>
+    <p class="sub" data-i18n="windowsSub">All times are Madrid time. The main window is when Europe and America trade at the same time: movement is alive and spreads are usually tighter.</p>
+    <div class="grid">
+      <div class="card primary">
+        <div class="k" data-i18n="w1k">MAIN WINDOW · EURUSD</div>
+        <div class="v">16:00–18:30</div>
+        <p data-i18n="w1p">Tuesday to Thursday. The one window that matters at the start. Outside it, we watch and learn — we do not force trades.</p>
+      </div>
+      <div class="card">
+        <div class="k" data-i18n="w2k">EUROPE OPEN</div>
+        <div class="v">09:00–11:00</div>
+        <p data-i18n="w2p">London wakes up. Good for observing direction, not our first trading window.</p>
+      </div>
+      <div class="card">
+        <div class="k" data-i18n="w3k">AMERICA OPEN</div>
+        <div class="v">15:30–16:00</div>
+        <p data-i18n="w3p">New York opens and volatility jumps. We wait for the first chaos to settle, then our window begins.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="avoidTitle">HOURS TO AVOID</h2>
+    <p class="sub" data-i18n="avoidSub">Big news can move the price violently in seconds and widen spreads. On these moments: no trade, whatever the chart says.</p>
+    <div class="grid">
+      <div class="card"><div class="k">CPI · NFP</div><div class="v">14:30</div><p data-i18n="a1p">US inflation and jobs data. The most dangerous minutes of the month.</p></div>
+      <div class="card"><div class="k">ECB</div><div class="v">14:15</div><p data-i18n="a2p">European Central Bank rate decision. EURUSD can jump both ways.</p></div>
+      <div class="card"><div class="k">FOMC</div><div class="v">20:00</div><p data-i18n="a3p">US Federal Reserve decision, in the evening. We are already out by then.</p></div>
+      <div class="card"><div class="k" data-i18n="a4k">WEEKENDS</div><div class="v">Sat–Sun</div><p data-i18n="a4p">Forex markets are closed. Rest, review the week, prepare the next one.</p></div>
+      <div class="card"><div class="k" data-i18n="a5k">OVERNIGHT</div><div class="v">23:00–07:00</div><p data-i18n="a5p">Holding overnight costs swap every night and killed our first backtest. At the start: never.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="rulesTitle">SIMULATION RULES</h2>
+    <p class="sub" data-i18n="rulesSub">Simulation only. Real money stays at zero until the simulation proves net profit after spread, swap and tax.</p>
+    <ul class="rules">
+      <li><b>€1,000 <span data-i18n="r1b">virtual</span></b><span data-i18n="r1p">The simulation account. Not one real euro until the numbers prove themselves.</span></li>
+      <li><b>€5 <span data-i18n="r2b">risk per trade</span></b><span data-i18n="r2p">0.5% of the account. Small enough to survive being wrong many times.</span></li>
+      <li><b data-i18n="r3b">One trade at a time</b><span data-i18n="r3p">Full focus on a single position. No second trade while the first is open.</span></li>
+      <li><b data-i18n="r4b">Stop and target first</b><span data-i18n="r4p">Decided before entry, written down, never moved in panic.</span></li>
+      <li><b data-i18n="r5b">No trade is a decision</b><span data-i18n="r5p">If the minimum size breaks the €5 risk limit, or news is near: no trade.</span></li>
+      <li><b data-i18n="r6b">Every decision recorded</b><span data-i18n="r6p">Instrument, minute, direction, size, stop, target — before pressing the button.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-i18n="logTitle">PREDICTION LOG</h2>
+    <p class="sub" data-i18n="logSub">Every prediction is written before the result. One hit proves nothing — a long recorded series is the only proof.</p>
+    <div class="log">
+      <div class="row">
+        <span class="pair">#1 · BTC · <b>55%</b> <span data-i18n="logUp">up in one hour</span></span>
+        <span class="pair">50,043.85 → <b>50,062.75</b></span>
+        <span class="pair" data-i18n="logHit">HIT — slightly</span>
+      </div>
+      <p data-i18n="logNote">The first test, 26 December 2026. It rose a little and the prediction was right — and alone it proves nothing. The series continues in simulation, trade by trade, with every result counted after costs.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="z">Z</div>
+    <p data-i18n="footer">Z XTB is a private learning page for simulation on XTB. No live prices, no signals, no account access, and no promise of profit. Most retail CFD accounts lose money — that is exactly why we start with simulation.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= i18n ================= */
+  var T = {
+    en:{madridTime:"MADRID TIME",settings:"SETTINGS",language:"Language",hacker:"Hacker mode",
+      lockSetTitle:"SET YOUR CODE",lockEnterTitle:"ACCESS CODE",
+      lockSetSub:"First time here: choose your own code. You will type it every time you open this page on this device.",
+      lockEnterSub:"Enter your code to open your galaxy.",
+      codeLabel:"YOUR CODE",confirmLabel:"REPEAT THE CODE",setBtn:"SET CODE & ENTER",unlockBtn:"UNLOCK",
+      lockNote:"This is a privacy screen against curious eyes, not real security: anyone who can open the page code can bypass it. Never use a code you use elsewhere, and do not store real secrets behind it.",
+      codeShort:"Use at least 4 characters.",codeMismatch:"The two codes do not match.",codeWrong:"Wrong code. Try again.",
+      codeTitle:"ACCESS CODE",codeSub:"Change or remove the code that guards this page on this device.",
+      currentLabel:"CURRENT CODE",newLabel:"NEW CODE",changeBtn:"CHANGE",removeBtn:"REMOVE",lockNowBtn:"LOCK NOW",
+      codeChanged:"Code changed. Use the new code next time.",codeRemoved:"Code removed. Next open will ask you to set a new one.",
+      noCode:"No code is set on this device.",needCurrent:"Type your current code first.",
+      tagline:"My private trading galaxy. One axis, blue electronic veins, and the good hours for simulation trades on XTB.",
+      chipMain:"MAIN PAIR",chipWindow:"WINDOW",chipDays:"Tue–Thu",chipDaysSub:"BEST DAYS",chipSim:"SIMULATION",
+      madridNow:"MADRID NOW · EUROPE/MADRID",
+      open:"Window OPEN — EURUSD simulation time",closed:"Window closed — watch and learn",
+      endsIn:"Window ends in ",opensIn:"Next window opens in ",onDay:" on ",
+      days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      windowsTitle:"GOOD TRADE HOURS",
+      windowsSub:"All times are Madrid time. The main window is when Europe and America trade at the same time: movement is alive and spreads are usually tighter.",
+      w1k:"MAIN WINDOW · EURUSD",w1p:"Tuesday to Thursday. The one window that matters at the start. Outside it, we watch and learn — we do not force trades.",
+      w2k:"EUROPE OPEN",w2p:"London wakes up. Good for observing direction, not our first trading window.",
+      w3k:"AMERICA OPEN",w3p:"New York opens and volatility jumps. We wait for the first chaos to settle, then our window begins.",
+      avoidTitle:"HOURS TO AVOID",
+      avoidSub:"Big news can move the price violently in seconds and widen spreads. On these moments: no trade, whatever the chart says.",
+      a1p:"US inflation and jobs data. The most dangerous minutes of the month.",
+      a2p:"European Central Bank rate decision. EURUSD can jump both ways.",
+      a3p:"US Federal Reserve decision, in the evening. We are already out by then.",
+      a4k:"WEEKENDS",a4p:"Forex markets are closed. Rest, review the week, prepare the next one.",
+      a5k:"OVERNIGHT",a5p:"Holding overnight costs swap every night and killed our first backtest. At the start: never.",
+      rulesTitle:"SIMULATION RULES",
+      rulesSub:"Simulation only. Real money stays at zero until the simulation proves net profit after spread, swap and tax.",
+      r1b:"virtual",r1p:"The simulation account. Not one real euro until the numbers prove themselves.",
+      r2b:"risk per trade",r2p:"0.5% of the account. Small enough to survive being wrong many times.",
+      r3b:"One trade at a time",r3p:"Full focus on a single position. No second trade while the first is open.",
+      r4b:"Stop and target first",r4p:"Decided before entry, written down, never moved in panic.",
+      r5b:"No trade is a decision",r5p:"If the minimum size breaks the €5 risk limit, or news is near: no trade.",
+      r6b:"Every decision recorded",r6p:"Instrument, minute, direction, size, stop, target — before pressing the button.",
+      logTitle:"PREDICTION LOG",
+      logSub:"Every prediction is written before the result. One hit proves nothing — a long recorded series is the only proof.",
+      logUp:"up in one hour",logHit:"HIT — slightly",
+      logNote:"The first test, 26 December 2026. It rose a little and the prediction was right — and alone it proves nothing. The series continues in simulation, trade by trade, with every result counted after costs.",
+      footer:"Z XTB is a private learning page for simulation on XTB. No live prices, no signals, no account access, and no promise of profit. Most retail CFD accounts lose money — that is exactly why we start with simulation."},
+    ar:{madridTime:"توقيت مدريد",settings:"الإعدادات",language:"اللغة",hacker:"وضع الهاكرز",
+      lockSetTitle:"ضع كودك",lockEnterTitle:"كود الدخول",
+      lockSetSub:"أول مرة هنا: اختر كودك بنفسك. ستكتبه كل مرة تفتح فيها هذه الصفحة على هذا الجهاز.",
+      lockEnterSub:"اكتب كودك لفتح مجرتك.",
+      codeLabel:"كودك",confirmLabel:"كرر الكود",setBtn:"احفظ الكود وادخل",unlockBtn:"افتح",
+      lockNote:"هذه شاشة خصوصية ضد العيون الفضولية، وليست حماية حقيقية: من يستطيع فتح كود الصفحة يستطيع تجاوزها. لا تستعمل كوداً تستعمله في مكان آخر، ولا تخزن أسراراً حقيقية خلفها.",
+      codeShort:"استعمل 4 رموز على الأقل.",codeMismatch:"الكودان غير متطابقين.",codeWrong:"كود خاطئ. حاول مرة أخرى.",
+      codeTitle:"كود الدخول",codeSub:"غيّر أو احذف الكود الذي يحرس هذه الصفحة على هذا الجهاز.",
+      currentLabel:"الكود الحالي",newLabel:"الكود الجديد",changeBtn:"تغيير",removeBtn:"حذف",lockNowBtn:"اقفل الآن",
+      codeChanged:"تغيّر الكود. استعمل الكود الجديد في المرة القادمة.",codeRemoved:"حُذف الكود. الفتح القادم سيطلب وضع كود جديد.",
+      noCode:"لا يوجد كود محفوظ على هذا الجهاز.",needCurrent:"اكتب كودك الحالي أولاً.",
+      tagline:"مجرتي الخاصة للتداول. محور واحد، عروق إلكترونية زرقاء، والأوقات الجيدة لصفقات المحاكاة على XTB.",
+      chipMain:"الزوج الرئيسي",chipWindow:"النافذة",chipDays:"الثلاثاء–الخميس",chipDaysSub:"أفضل الأيام",chipSim:"محاكاة",
+      madridNow:"مدريد الآن · EUROPE/MADRID",
+      open:"النافذة مفتوحة — وقت محاكاة EURUSD",closed:"النافذة مغلقة — نراقب ونتعلم",
+      endsIn:"تنتهي النافذة بعد ",opensIn:"النافذة القادمة تفتح بعد ",onDay:" يوم ",
+      days:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
+      windowsTitle:"أوقات الصفقات الجيدة",
+      windowsSub:"كل الأوقات بتوقيت مدريد. النافذة الرئيسية هي عندما تتداول أوروبا وأمريكا في نفس الوقت: الحركة حية والسبريد عادة أضيق.",
+      w1k:"النافذة الرئيسية · EURUSD",w1p:"من الثلاثاء إلى الخميس. النافذة الوحيدة المهمة في البداية. خارجها نراقب ونتعلم — لا نفرض الصفقات.",
+      w2k:"افتتاح أوروبا",w2p:"لندن تستيقظ. جيد لمراقبة الاتجاه، وليس نافذة تداولنا الأولى.",
+      w3k:"افتتاح أمريكا",w3p:"نيويورك تفتح والتقلب يقفز. ننتظر حتى تهدأ الفوضى الأولى، ثم تبدأ نافذتنا.",
+      avoidTitle:"أوقات يجب تجنبها",
+      avoidSub:"الأخبار الكبيرة تحرك السعر بعنف في ثوانٍ وتوسع السبريد. في هذه اللحظات: لا صفقة، مهما قال الرسم البياني.",
+      a1p:"بيانات التضخم والوظائف الأمريكية. أخطر دقائق الشهر.",
+      a2p:"قرار الفائدة للبنك المركزي الأوروبي. EURUSD قد يقفز في الاتجاهين.",
+      a3p:"قرار الاحتياطي الفيدرالي الأمريكي مساءً. نكون قد خرجنا قبل ذلك.",
+      a4k:"عطلة نهاية الأسبوع",a4p:"أسواق الفوركس مغلقة. راحة، مراجعة الأسبوع، وتحضير الأسبوع القادم.",
+      a5k:"المبيت الليلي",a5p:"المبيت يكلف سواب كل ليلة وقتل أول اختبار لنا. في البداية: أبداً.",
+      rulesTitle:"قواعد المحاكاة",
+      rulesSub:"محاكاة فقط. المال الحقيقي يبقى صفراً حتى تثبت المحاكاة ربحاً صافياً بعد السبريد والسواب والضريبة.",
+      r1b:"افتراضي",r1p:"حساب المحاكاة. ولا يورو حقيقي واحد حتى تثبت الأرقام نفسها.",
+      r2b:"مخاطرة في الصفقة",r2p:"0.5% من الحساب. صغيرة بما يكفي للنجاة من الخطأ مرات كثيرة.",
+      r3b:"صفقة واحدة في كل مرة",r3p:"تركيز كامل على مركز واحد. لا صفقة ثانية والأولى مفتوحة.",
+      r4b:"الوقف والهدف أولاً",r4p:"يُقرران قبل الدخول، يُكتبان، ولا يُحرَّكان أبداً في لحظة خوف.",
+      r5b:"عدم التداول قرار",r5p:"إذا كسر الحد الأدنى للحجم حد مخاطرة 5€، أو اقترب خبر: لا صفقة.",
+      r6b:"كل قرار مسجل",r6p:"الأداة، الدقيقة، الاتجاه، الحجم، الوقف، الهدف — قبل ضغط الزر.",
+      logTitle:"سجل التوقعات",
+      logSub:"كل توقع يُكتب قبل النتيجة. إصابة واحدة لا تثبت شيئاً — السلسلة الطويلة المسجلة هي الدليل الوحيد.",
+      logUp:"صعود خلال ساعة",logHit:"أصاب — قليلاً",
+      logNote:"الاختبار الأول، 26 ديسمبر 2026. صعد قليلاً وكان التوقع صحيحاً — وحده لا يثبت شيئاً. السلسلة تستمر في المحاكاة، صفقة بعد صفقة، وكل نتيجة محسوبة بعد التكاليف.",
+      footer:"Z XTB صفحة تعلم خاصة للمحاكاة على XTB. لا أسعار مباشرة، لا إشارات، لا دخول إلى الحساب، ولا وعد بالربح. أغلب حسابات CFD للأفراد تخسر المال — ولهذا بالضبط نبدأ بالمحاكاة."},
+    es:{madridTime:"HORA DE MADRID",settings:"AJUSTES",language:"Idioma",hacker:"Modo hacker",
+      lockSetTitle:"CREA TU CÓDIGO",lockEnterTitle:"CÓDIGO DE ACCESO",
+      lockSetSub:"Primera vez aquí: elige tu propio código. Lo escribirás cada vez que abras esta página en este dispositivo.",
+      lockEnterSub:"Escribe tu código para abrir tu galaxia.",
+      codeLabel:"TU CÓDIGO",confirmLabel:"REPITE EL CÓDIGO",setBtn:"GUARDAR Y ENTRAR",unlockBtn:"DESBLOQUEAR",
+      lockNote:"Esto es una pantalla de privacidad contra ojos curiosos, no seguridad real: quien pueda abrir el código de la página puede saltársela. No uses un código que uses en otro sitio ni guardes secretos reales detrás.",
+      codeShort:"Usa al menos 4 caracteres.",codeMismatch:"Los dos códigos no coinciden.",codeWrong:"Código incorrecto. Inténtalo otra vez.",
+      codeTitle:"CÓDIGO DE ACCESO",codeSub:"Cambia o elimina el código que protege esta página en este dispositivo.",
+      currentLabel:"CÓDIGO ACTUAL",newLabel:"CÓDIGO NUEVO",changeBtn:"CAMBIAR",removeBtn:"ELIMINAR",lockNowBtn:"BLOQUEAR AHORA",
+      codeChanged:"Código cambiado. Usa el nuevo la próxima vez.",codeRemoved:"Código eliminado. La próxima vez te pedirá crear uno nuevo.",
+      noCode:"No hay ningún código guardado en este dispositivo.",needCurrent:"Escribe primero tu código actual.",
+      tagline:"Mi galaxia privada de trading. Un eje, venas electrónicas azules y las buenas horas para operar en simulación en XTB.",
+      chipMain:"PAR PRINCIPAL",chipWindow:"VENTANA",chipDays:"Mar–Jue",chipDaysSub:"MEJORES DÍAS",chipSim:"SIMULACIÓN",
+      madridNow:"MADRID AHORA · EUROPE/MADRID",
+      open:"Ventana ABIERTA — hora de simulación EURUSD",closed:"Ventana cerrada — observar y aprender",
+      endsIn:"La ventana termina en ",opensIn:"La próxima ventana abre en ",onDay:" el ",
+      days:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],
+      windowsTitle:"BUENAS HORAS PARA OPERAR",
+      windowsSub:"Todas las horas son de Madrid. La ventana principal es cuando Europa y América operan a la vez: hay movimiento y el spread suele ser más estrecho.",
+      w1k:"VENTANA PRINCIPAL · EURUSD",w1p:"De martes a jueves. La única ventana que importa al principio. Fuera de ella, observamos y aprendemos: no forzamos operaciones.",
+      w2k:"APERTURA DE EUROPA",w2p:"Londres despierta. Bueno para observar la dirección, no es nuestra primera ventana.",
+      w3k:"APERTURA DE AMÉRICA",w3p:"Nueva York abre y la volatilidad salta. Esperamos a que se calme el primer caos y empieza nuestra ventana.",
+      avoidTitle:"HORAS A EVITAR",
+      avoidSub:"Las noticias grandes mueven el precio con violencia en segundos y ensanchan el spread. En esos momentos: no operar, diga lo que diga el gráfico.",
+      a1p:"Inflación y empleo de EE. UU. Los minutos más peligrosos del mes.",
+      a2p:"Decisión de tipos del Banco Central Europeo. El EURUSD puede saltar en ambas direcciones.",
+      a3p:"Decisión de la Reserva Federal, por la noche. Para entonces ya estamos fuera.",
+      a4k:"FINES DE SEMANA",a4p:"El mercado forex está cerrado. Descansar, revisar la semana y preparar la siguiente.",
+      a5k:"DE UN DÍA PARA OTRO",a5p:"Mantener de noche cuesta swap cada noche y mató nuestro primer backtest. Al principio: nunca.",
+      rulesTitle:"REGLAS DE SIMULACIÓN",
+      rulesSub:"Solo simulación. El dinero real se queda en cero hasta que la simulación demuestre beneficio neto tras spread, swap e impuestos.",
+      r1b:"virtual",r1p:"La cuenta de simulación. Ni un euro real hasta que los números lo demuestren.",
+      r2b:"de riesgo por operación",r2p:"0,5% de la cuenta. Suficientemente pequeño para sobrevivir a muchos errores.",
+      r3b:"Una operación cada vez",r3p:"Concentración total en una posición. Nada de una segunda con la primera abierta.",
+      r4b:"Stop y objetivo primero",r4p:"Decididos antes de entrar, escritos, y nunca movidos por pánico.",
+      r5b:"No operar es una decisión",r5p:"Si el tamaño mínimo rompe el límite de 5 € o hay noticias cerca: no se opera.",
+      r6b:"Cada decisión registrada",r6p:"Instrumento, minuto, dirección, tamaño, stop y objetivo, antes de pulsar el botón.",
+      logTitle:"REGISTRO DE PREDICCIONES",
+      logSub:"Cada predicción se escribe antes del resultado. Un acierto no prueba nada: solo una serie larga registrada es prueba.",
+      logUp:"subida en una hora",logHit:"ACERTÓ — por poco",
+      logNote:"La primera prueba, 26 de diciembre de 2026. Subió un poco y la predicción fue correcta, y sola no prueba nada. La serie continúa en simulación, operación a operación, contando cada resultado después de costes.",
+      footer:"Z XTB es una página privada de aprendizaje para simular en XTB. Sin precios en vivo, sin señales, sin acceso a la cuenta y sin promesa de beneficio. La mayoría de cuentas CFD minoristas pierde dinero: por eso empezamos con simulación."},
+    fr:{madridTime:"HEURE DE MADRID",settings:"RÉGLAGES",language:"Langue",hacker:"Mode hacker",
+      lockSetTitle:"CRÉE TON CODE",lockEnterTitle:"CODE D'ACCÈS",
+      lockSetSub:"Première fois ici : choisis ton propre code. Tu le taperas à chaque ouverture de cette page sur cet appareil.",
+      lockEnterSub:"Tape ton code pour ouvrir ta galaxie.",
+      codeLabel:"TON CODE",confirmLabel:"RÉPÈTE LE CODE",setBtn:"ENREGISTRER ET ENTRER",unlockBtn:"DÉVERROUILLER",
+      lockNote:"Ceci est un écran de confidentialité contre les yeux curieux, pas une vraie sécurité : quiconque peut ouvrir le code de la page peut le contourner. N'utilise pas un code utilisé ailleurs et ne cache aucun vrai secret derrière.",
+      codeShort:"Utilise au moins 4 caractères.",codeMismatch:"Les deux codes ne correspondent pas.",codeWrong:"Code incorrect. Réessaie.",
+      codeTitle:"CODE D'ACCÈS",codeSub:"Change ou supprime le code qui protège cette page sur cet appareil.",
+      currentLabel:"CODE ACTUEL",newLabel:"NOUVEAU CODE",changeBtn:"CHANGER",removeBtn:"SUPPRIMER",lockNowBtn:"VERROUILLER",
+      codeChanged:"Code changé. Utilise le nouveau la prochaine fois.",codeRemoved:"Code supprimé. La prochaine ouverture demandera d'en créer un nouveau.",
+      noCode:"Aucun code n'est enregistré sur cet appareil.",needCurrent:"Tape d'abord ton code actuel.",
+      tagline:"Ma galaxie privée de trading. Un axe, des veines électroniques bleues et les bonnes heures pour trader en simulation sur XTB.",
+      chipMain:"PAIRE PRINCIPALE",chipWindow:"FENÊTRE",chipDays:"Mar–Jeu",chipDaysSub:"MEILLEURS JOURS",chipSim:"SIMULATION",
+      madridNow:"MADRID MAINTENANT · EUROPE/MADRID",
+      open:"Fenêtre OUVERTE — heure de simulation EURUSD",closed:"Fenêtre fermée — observer et apprendre",
+      endsIn:"La fenêtre se termine dans ",opensIn:"La prochaine fenêtre ouvre dans ",onDay:" le ",
+      days:["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],
+      windowsTitle:"BONNES HEURES DE TRADING",
+      windowsSub:"Toutes les heures sont celles de Madrid. La fenêtre principale, c'est quand l'Europe et l'Amérique tradent en même temps : le mouvement est vivant et le spread plus serré.",
+      w1k:"FENÊTRE PRINCIPALE · EURUSD",w1p:"Du mardi au jeudi. La seule fenêtre qui compte au début. En dehors, on observe et on apprend — on ne force aucun trade.",
+      w2k:"OUVERTURE EUROPE",w2p:"Londres se réveille. Bien pour observer la direction, pas notre première fenêtre.",
+      w3k:"OUVERTURE AMÉRIQUE",w3p:"New York ouvre et la volatilité saute. On attend que le premier chaos se calme, puis notre fenêtre commence.",
+      avoidTitle:"HEURES À ÉVITER",
+      avoidSub:"Les grandes nouvelles déplacent le prix violemment en quelques secondes et élargissent le spread. À ces moments : aucun trade, quoi que dise le graphique.",
+      a1p:"Inflation et emploi américains. Les minutes les plus dangereuses du mois.",
+      a2p:"Décision de taux de la Banque centrale européenne. L'EURUSD peut sauter dans les deux sens.",
+      a3p:"Décision de la Réserve fédérale, le soir. Nous sommes déjà sortis.",
+      a4k:"WEEK-ENDS",a4p:"Le forex est fermé. Repos, bilan de la semaine, préparation de la suivante.",
+      a5k:"LA NUIT",a5p:"Garder une position la nuit coûte du swap chaque nuit et a tué notre premier backtest. Au début : jamais.",
+      rulesTitle:"RÈGLES DE SIMULATION",
+      rulesSub:"Simulation uniquement. L'argent réel reste à zéro jusqu'à ce que la simulation prouve un profit net après spread, swap et impôt.",
+      r1b:"virtuel",r1p:"Le compte de simulation. Pas un euro réel avant que les chiffres le prouvent.",
+      r2b:"de risque par trade",r2p:"0,5 % du compte. Assez petit pour survivre à de nombreuses erreurs.",
+      r3b:"Un seul trade à la fois",r3p:"Concentration totale sur une position. Pas de second trade pendant que le premier est ouvert.",
+      r4b:"Stop et objectif d'abord",r4p:"Décidés avant l'entrée, écrits, jamais déplacés dans la panique.",
+      r5b:"Ne pas trader est une décision",r5p:"Si la taille minimale casse la limite de risque de 5 €, ou si une nouvelle approche : pas de trade.",
+      r6b:"Chaque décision enregistrée",r6p:"Instrument, minute, direction, taille, stop, objectif — avant d'appuyer sur le bouton.",
+      logTitle:"JOURNAL DES PRÉDICTIONS",
+      logSub:"Chaque prédiction est écrite avant le résultat. Un seul succès ne prouve rien — seule une longue série enregistrée est une preuve.",
+      logUp:"hausse en une heure",logHit:"JUSTE — de peu",
+      logNote:"Le premier test, le 26 décembre 2026. Il est monté un peu et la prédiction était juste — et seule, elle ne prouve rien. La série continue en simulation, trade après trade, chaque résultat compté après les coûts.",
+      footer:"Z XTB est une page privée d'apprentissage pour la simulation sur XTB. Pas de prix en direct, pas de signaux, pas d'accès au compte et aucune promesse de profit. La plupart des comptes CFD de détail perdent de l'argent — c'est exactement pour cela que nous commençons par la simulation."}
+  };
+  var lang = "en";
+  function applyLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === "ar") ? "rtl" : "ltr";
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i=0;i<nodes.length;i++){
+      var k = nodes[i].getAttribute("data-i18n");
+      if (T[l][k]) nodes[i].textContent = T[l][k];
+    }
+    var btns = document.querySelectorAll(".lang-btn");
+    for (var j=0;j<btns.length;j++) btns[j].classList.toggle("active", btns[j].getAttribute("data-lang")===l);
+    tickClock();
+    if (typeof refreshLockText === "function") refreshLockText();
+  }
+  document.querySelectorAll(".lang-btn").forEach(function(b){
+    b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
+  });
+
+  /* ================= settings ================= */
+  var burger = document.getElementById("burger"), settings = document.getElementById("settings");
+  burger.addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = settings.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function(e){
+    if (!settings.contains(e.target)) { settings.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
+  });
+
+  var hacker = true;
+  var rainCanvas = document.getElementById("rain");
+  document.getElementById("hackerToggle").addEventListener("click", function(){
+    hacker = !hacker;
+    rainCanvas.style.display = hacker ? "block" : "none";
+    document.getElementById("hackerState").textContent = hacker ? "ON" : "OFF";
+    this.setAttribute("aria-pressed", hacker ? "true" : "false");
+  });
+
+  /* ================= Madrid clock + window status ================= */
+  var fmt = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",hour12:false,
+    weekday:"short",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  var WD = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  function madridNow(){
+    var parts = {};
+    fmt.formatToParts(new Date()).forEach(function(p){ parts[p.type]=p.value; });
+    return {day:WD[parts.weekday], h:+parts.hour%24, m:+parts.minute, s:+parts.second,
+            text:(+parts.hour%24<10?"0":"")+(+parts.hour%24)+":"+parts.minute+":"+parts.second};
+  }
+  function fmtDur(sec){
+    sec = Math.max(0, Math.floor(sec));
+    var d = Math.floor(sec/86400), h = Math.floor(sec%86400/3600), m = Math.floor(sec%3600/60), s = sec%60;
+    function p(n){ return (n<10?"0":"")+n; }
+    return (d>0 ? d+"d " : "") + p(h)+":"+p(m)+":"+p(s);
+  }
+  function tickClock(){
+    var n = madridNow(), t = T[lang];
+    document.getElementById("bigClock").textContent = n.text;
+    document.getElementById("topClock").textContent = n.text;
+    var mins = n.h*60 + n.m + n.s/60;
+    var isDay = (n.day>=2 && n.day<=4);
+    var open = isDay && mins>=960 && mins<1110; /* 16:00–18:30 */
+    var dot = document.getElementById("statusDot"), st = document.getElementById("statusText"), cd = document.getElementById("countdown");
+    if (open){
+      dot.classList.remove("off");
+      st.textContent = t.open;
+      cd.textContent = t.endsIn + fmtDur((1110-mins)*60);
+    } else {
+      dot.classList.add("off");
+      st.textContent = t.closed;
+      /* find next Tue–Thu 16:00 */
+      for (var add=0; add<8; add++){
+        var d = (n.day+add)%7;
+        if (d>=2 && d<=4){
+          var waitMin = add*1440 + (960-mins);
+          if (waitMin > 0){
+            cd.textContent = t.opensIn + fmtDur(waitMin*60) + t.onDay + t.days[d] + " · 16:00";
+            break;
+          }
+        }
+      }
+    }
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* ================= code lock (privacy screen, not real security) ================= */
+  var LOCK_KEY = "zxtb_code_hash_v1";
+  function storedCode(){
+    try { var raw = localStorage.getItem(LOCK_KEY); return raw ? JSON.parse(raw) : null; }
+    catch(e){ return null; }
+  }
+  function makeSalt(){
+    var bytes = new Uint8Array(16);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for (var i=0;i<bytes.length;i++) bytes[i] = Math.floor(Math.random()*256);
+    return Array.prototype.map.call(bytes, function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+  }
+  function hashWith(algo, code, salt){
+    var text = salt + ":" + code;
+    if (algo === "sha256" && window.crypto && crypto.subtle && window.TextEncoder){
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+        return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+      });
+    }
+    /* Fallback for contexts without crypto.subtle (e.g. some file:// opens). */
+    var out = "";
+    for (var round=0; round<8; round++){
+      var h = 0x811c9dc5 ^ round;
+      for (var i=0;i<text.length;i++){ h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+      for (var k=0;k<2000;k++){ h ^= h << 13; h ^= h >>> 17; h ^= h << 5; h = Math.imul(h, 0x01000193); }
+      out += ("0000000" + (h>>>0).toString(16)).slice(-8);
+    }
+    return Promise.resolve(out);
+  }
+  function saveCode(code){
+    var algo = (window.crypto && crypto.subtle) ? "sha256" : "fnv";
+    var salt = makeSalt();
+    return hashWith(algo, code, salt).then(function(hash){
+      try { localStorage.setItem(LOCK_KEY, JSON.stringify({v:1, algo:algo, salt:salt, hash:hash})); } catch(e){}
+    });
+  }
+  function verifyCode(code){
+    var s = storedCode();
+    if (!s) return Promise.resolve(false);
+    return hashWith(s.algo, code, s.salt).then(function(hash){ return hash === s.hash; });
+  }
+
+  var lockForm = document.getElementById("lockForm"),
+      lockCode = document.getElementById("lockCode"),
+      lockConfirm = document.getElementById("lockConfirm"),
+      confirmField = document.getElementById("confirmField"),
+      lockMsg = document.getElementById("lockMsg");
+  function refreshLockText(){
+    var setup = !storedCode(), t = T[lang];
+    document.getElementById("lockTitle").textContent = setup ? t.lockSetTitle : t.lockEnterTitle;
+    document.getElementById("lockSub").textContent = setup ? t.lockSetSub : t.lockEnterSub;
+    document.getElementById("lockBtn").textContent = setup ? t.setBtn : t.unlockBtn;
+    confirmField.hidden = !setup;
+    lockCode.setAttribute("autocomplete", setup ? "new-password" : "current-password");
+  }
+  function showLock(){
+    document.body.classList.add("locked");
+    refreshLockText();
+    lockCode.value = ""; lockConfirm.value = ""; lockMsg.textContent = "";
+    setTimeout(function(){ lockCode.focus(); }, 60);
+  }
+  function hideLock(){
+    document.body.classList.remove("locked");
+    lockCode.value = ""; lockConfirm.value = ""; lockMsg.textContent = "";
+    if (typeof resize === "function") resize();
+  }
+  function lockError(text){
+    lockMsg.textContent = text;
+    lockForm.classList.remove("shake");
+    void lockForm.offsetWidth;
+    lockForm.classList.add("shake");
+    lockCode.select();
+  }
+  lockForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = lockCode.value;
+    if (!storedCode()){
+      if (code.length < 4) { lockError(T[lang].codeShort); return; }
+      if (code !== lockConfirm.value) { lockError(T[lang].codeMismatch); return; }
+      saveCode(code).then(hideLock);
+    } else {
+      verifyCode(code).then(function(ok){
+        if (ok) hideLock(); else lockError(T[lang].codeWrong);
+      });
+    }
+  });
+
+  var settingsMsg = document.getElementById("settingsMsg");
+  function clearCodeFields(){
+    document.getElementById("curCode").value = "";
+    document.getElementById("newCode").value = "";
+    document.getElementById("newConfirm").value = "";
+  }
+  document.getElementById("changeCodeBtn").addEventListener("click", function(){
+    var cur = document.getElementById("curCode").value,
+        nw = document.getElementById("newCode").value,
+        cf = document.getElementById("newConfirm").value;
+    if (!storedCode()) { settingsMsg.textContent = T[lang].noCode; return; }
+    if (!cur) { settingsMsg.textContent = T[lang].needCurrent; return; }
+    if (nw.length < 4) { settingsMsg.textContent = T[lang].codeShort; return; }
+    if (nw !== cf) { settingsMsg.textContent = T[lang].codeMismatch; return; }
+    verifyCode(cur).then(function(ok){
+      if (!ok) { settingsMsg.textContent = T[lang].codeWrong; return; }
+      saveCode(nw).then(function(){ clearCodeFields(); settingsMsg.textContent = T[lang].codeChanged; });
+    });
+  });
+  document.getElementById("removeCodeBtn").addEventListener("click", function(){
+    var cur = document.getElementById("curCode").value;
+    if (!storedCode()) { settingsMsg.textContent = T[lang].noCode; return; }
+    if (!cur) { settingsMsg.textContent = T[lang].needCurrent; return; }
+    verifyCode(cur).then(function(ok){
+      if (!ok) { settingsMsg.textContent = T[lang].codeWrong; return; }
+      try { localStorage.removeItem(LOCK_KEY); } catch(e){}
+      clearCodeFields(); settingsMsg.textContent = T[lang].codeRemoved;
+    });
+  });
+  document.getElementById("lockNowBtn").addEventListener("click", function(){
+    settings.classList.remove("open");
+    burger.setAttribute("aria-expanded","false");
+    showLock();
+  });
+  showLock();
+
+  /* ================= galaxy canvas ================= */
+  var gc = document.getElementById("galaxy"), gx = gc.getContext("2d");
+  var stars = [], dust = [], W=0, H=0, angle = 0;
+  function buildGalaxy(){
+    var r = gc.parentElement.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
+    W = r.width; H = r.height;
+    gc.width = W*dpr; gc.height = H*dpr; gx.setTransform(dpr,0,0,dpr,0,0);
+    stars = []; dust = [];
+    var R = Math.min(W,H)/2;
+    for (var i=0;i<900;i++){
+      var arm = i%3, t = Math.pow(Math.random(),0.62);
+      var a = arm*(Math.PI*2/3) + t*3.4 + (Math.random()-0.5)*(0.55*(1-t)+0.12);
+      var rad = 14 + t*(R-16);
+      stars.push({a:a, r:rad, s:Math.random()*1.7+0.4,
+        c: Math.random()<0.72 ? "140,215,255" : (Math.random()<0.5 ? "70,150,255" : "220,245,255"),
+        tw: Math.random()*Math.PI*2});
+    }
+    for (var j=0;j<160;j++){
+      dust.push({x:Math.random()*W, y:Math.random()*H, s:Math.random()*1.3+0.3,
+        v:Math.random()*0.14+0.03, tw:Math.random()*Math.PI*2});
+    }
+  }
+  function drawGalaxy(now){
+    gx.clearRect(0,0,W,H);
+    var cx=W/2, cy=H/2, R=Math.min(W,H)/2;
+    var glow = gx.createRadialGradient(cx,cy,0,cx,cy,R*0.62);
+    glow.addColorStop(0,"rgba(120,215,255,0.85)");
+    glow.addColorStop(0.22,"rgba(0,110,255,0.42)");
+    glow.addColorStop(0.6,"rgba(0,50,180,0.14)");
+    glow.addColorStop(1,"rgba(0,0,0,0)");
+    gx.fillStyle = glow;
+    gx.beginPath(); gx.arc(cx,cy,R*0.62,0,Math.PI*2); gx.fill();
+    /* orbit rings */
+    gx.strokeStyle = "rgba(25,182,255,0.20)"; gx.lineWidth = 1;
+    [0.42,0.66,0.9].forEach(function(f){
+      gx.beginPath(); gx.ellipse(cx,cy,R*f,R*f*0.94,0,0,Math.PI*2); gx.stroke();
+    });
+    /* spiral stars */
+    for (var i=0;i<stars.length;i++){
+      var st = stars[i], a = st.a + angle*(1.15 - st.r/R*0.55);
+      var x = cx + Math.cos(a)*st.r, y = cy + Math.sin(a)*st.r*0.94;
+      var alpha = 0.35 + 0.65*Math.abs(Math.sin(now/900 + st.tw));
+      gx.fillStyle = "rgba("+st.c+","+alpha.toFixed(2)+")";
+      gx.beginPath(); gx.arc(x,y,st.s,0,Math.PI*2); gx.fill();
+    }
+    /* drifting dust */
+    for (var j=0;j<dust.length;j++){
+      var d = dust[j];
+      if (!reduced){ d.y -= d.v; d.x += d.v*0.35; if (d.y<-2){d.y=H+2;d.x=Math.random()*W;} if (d.x>W+2)d.x=-2; }
+      var al = 0.25 + 0.6*Math.abs(Math.sin(now/1100 + d.tw));
+      gx.fillStyle = "rgba(190,230,255,"+al.toFixed(2)+")";
+      gx.beginPath(); gx.arc(d.x,d.y,d.s,0,Math.PI*2); gx.fill();
+    }
+    if (!reduced) angle += 0.0016;
+  }
+
+  /* ================= matrix rain ================= */
+  var rc = rainCanvas, rx = rc.getContext("2d");
+  var cols = [], glyphs = "Z01XTB€$<>|=+-*#ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ";
+  function buildRain(){
+    rc.width = window.innerWidth; rc.height = window.innerHeight;
+    var n = Math.floor(rc.width/18);
+    cols = [];
+    for (var i=0;i<n;i++) cols.push(Math.random()*rc.height/18);
+    rx.fillStyle = "#000"; rx.fillRect(0,0,rc.width,rc.height);
+  }
+  var lastRain = 0;
+  function drawRain(now){
+    if (!hacker || reduced) return;
+    if (now - lastRain < 66) return;
+    lastRain = now;
+    rx.fillStyle = "rgba(0,0,0,0.16)";
+    rx.fillRect(0,0,rc.width,rc.height);
+    rx.font = "15px monospace";
+    for (var i=0;i<cols.length;i++){
+      var ch = glyphs[Math.floor(Math.random()*glyphs.length)];
+      rx.fillStyle = Math.random()<0.06 ? "#b6ffcb" : "#18e04c";
+      rx.fillText(ch, i*18, cols[i]*18);
+      if (cols[i]*18 > rc.height && Math.random() > 0.976) cols[i] = 0;
+      cols[i] += 0.55;
+    }
+  }
+
+  function frame(now){ drawGalaxy(now); drawRain(now); requestAnimationFrame(frame); }
+  function resize(){ buildGalaxy(); buildRain(); if (reduced) drawGalaxy(0); }
+  window.addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
