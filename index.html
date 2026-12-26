@@ -146,95 +146,10 @@
   footer .z{font-family:var(--mono);font-weight:800;color:var(--green);font-size:18px}
   @media (max-width:560px){ .chip{font-size:11px;padding:6px 9px} .top-clock{display:none} .burger{margin-inline-start:auto} }
   @media (prefers-reduced-motion:reduce){ .axis{animation:none} html{scroll-behavior:auto} }
-
-  /* ---------- code lock ---------- */
-  body.locked{overflow:hidden}
-  body.locked .wrap{display:none}
-  body.locked #rain{opacity:.55}
-  .lock{
-    position:fixed;inset:0;z-index:100;display:none;place-items:center;overflow-y:auto;
-    padding:24px 18px;background:radial-gradient(circle at 50% 38%,rgba(0,40,90,.38),rgba(0,0,0,.78) 62%,rgba(0,0,0,.92));
-  }
-  body.locked .lock{display:grid}
-  .lock-box{width:min(420px,100%);text-align:center;padding:8px 0}
-  .lock-core{
-    position:relative;width:132px;aspect-ratio:1;margin:0 auto 14px;border-radius:50%;
-    display:grid;place-content:center;
-    background:radial-gradient(circle at 50% 42%,rgba(90,200,255,.95),rgba(0,110,255,.75) 42%,rgba(0,20,80,.9) 72%,rgba(0,0,0,.95));
-    border:2px solid rgba(120,220,255,.9);
-    box-shadow:0 0 44px rgba(25,182,255,.85),0 0 110px rgba(0,87,255,.55),inset 0 0 34px rgba(160,230,255,.75);
-    animation:pulse 3.2s ease-in-out infinite;
-  }
-  .lock-core::before,.lock-core::after{
-    content:"";position:absolute;inset:-26px;border-radius:50%;
-    border:1px solid rgba(25,182,255,.35);pointer-events:none;
-  }
-  .lock-core::after{inset:-52px;border-color:rgba(25,182,255,.16)}
-  .lock-core .z{font-family:var(--mono);font-weight:800;font-size:68px;line-height:.95;color:var(--green);text-shadow:0 0 18px rgba(43,255,98,1),0 0 44px rgba(43,255,98,.6)}
-  .lock-core small{font-family:var(--mono);font-size:10px;letter-spacing:.34em;color:var(--green)}
-  .lock-title{
-    margin:26px 0 6px;color:var(--red);font-family:var(--mono);font-weight:800;
-    font-size:clamp(34px,9vw,52px);letter-spacing:.08em;line-height:1.05;
-    text-shadow:0 0 22px rgba(255,42,42,.55),0 0 60px rgba(255,42,42,.25);
-  }
-  .lock-sub{margin:0 auto 20px;max-width:380px;color:var(--green-soft);font-size:15px;line-height:1.55}
-  .lock-form{
-    background:rgba(0,12,4,.86);border:1px solid var(--line);border-radius:18px;
-    padding:20px;text-align:start;box-shadow:0 0 34px rgba(43,255,98,.2);backdrop-filter:blur(3px);
-  }
-  .lock-form.shake{animation:shake .4s ease}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}55%{transform:translateX(8px)}80%{transform:translateX(-4px)}}
-  .field{margin-bottom:14px}
-  .field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--green-faint);margin-bottom:7px}
-  .field input{
-    width:100%;min-height:50px;padding:12px 14px;border-radius:11px;
-    background:rgba(0,30,10,.55);border:1px solid var(--line);color:var(--green);
-    font-family:var(--mono);font-size:18px;letter-spacing:.24em;outline:none;
-  }
-  .field input:focus{border-color:var(--green);box-shadow:0 0 16px rgba(43,255,98,.4)}
-  .lock-btn{
-    width:100%;min-height:52px;padding:13px;border-radius:11px;cursor:pointer;
-    background:rgba(43,255,98,.16);border:1px solid var(--green);color:var(--green);
-    font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:.18em;
-    box-shadow:0 0 18px rgba(43,255,98,.3) inset;
-  }
-  .lock-btn:active{background:rgba(43,255,98,.3)}
-  .lock-msg{min-height:22px;margin:12px 0 0;text-align:center;color:var(--green-soft);font-family:var(--mono);font-size:13px;line-height:1.5}
-  .lock-note{margin:18px auto 0;max-width:380px;color:var(--green-faint);font-size:12.5px;line-height:1.6}
-  .settings .sec{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
-  .settings .field{margin-bottom:10px}
-  .settings .field input{min-height:44px;font-size:15px;padding:10px 12px}
-  .settings .row-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .settings .row-btns .toggle-btn{justify-content:center;text-align:center}
-  .settings .full-btn{margin-top:8px;justify-content:center;text-align:center}
-  .settings-msg{min-height:20px;margin:10px 0 0;color:var(--green-soft);font-family:var(--mono);font-size:12px;line-height:1.5}
-  @media (prefers-reduced-motion:reduce){ .lock-core{animation:none} .lock-form.shake{animation:none} }
 </style>
 </head>
-<body class="locked">
-<noscript><style>body.locked{overflow:auto}body.locked .wrap{display:block}body.locked .lock{display:none}</style></noscript>
+<body>
 <canvas id="rain" aria-hidden="true"></canvas>
-
-<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-  <div class="lock-box">
-    <div class="lock-core" aria-hidden="true"><div><div class="z">Z</div><small>XTB</small></div></div>
-    <div class="lock-title" id="lockTitle">ACCESS CODE</div>
-    <p class="lock-sub" id="lockSub">Enter your code to open your galaxy.</p>
-    <form class="lock-form" id="lockForm" autocomplete="off">
-      <div class="field">
-        <label for="lockCode" data-i18n="codeLabel">YOUR CODE</label>
-        <input id="lockCode" type="password" inputmode="text" autocomplete="current-password" />
-      </div>
-      <div class="field" id="confirmField" hidden>
-        <label for="lockConfirm" data-i18n="confirmLabel">REPEAT THE CODE</label>
-        <input id="lockConfirm" type="password" autocomplete="new-password" />
-      </div>
-      <button class="lock-btn" id="lockBtn" type="submit">UNLOCK</button>
-      <p class="lock-msg" id="lockMsg" role="status" aria-live="polite"></p>
-    </form>
-    <p class="lock-note" data-i18n="lockNote">This is a privacy screen against curious eyes, not real security: anyone who can open the page code can bypass it. Never use a code you use elsewhere, and do not store real secrets behind it.</p>
-  </div>
-</div>
 
 <div class="wrap">
   <header class="topbar">
@@ -257,28 +172,6 @@
     <button class="toggle-btn" id="hackerToggle" aria-pressed="true">
       <span data-i18n="hacker">Hacker mode</span><span class="state" id="hackerState">ON</span>
     </button>
-    <div class="sec">
-      <h3 data-i18n="codeTitle">ACCESS CODE</h3>
-      <p data-i18n="codeSub">Change or remove the code that guards this page on this device.</p>
-      <div class="field">
-        <label for="curCode" data-i18n="currentLabel">CURRENT CODE</label>
-        <input id="curCode" type="password" autocomplete="current-password" />
-      </div>
-      <div class="field">
-        <label for="newCode" data-i18n="newLabel">NEW CODE</label>
-        <input id="newCode" type="password" autocomplete="new-password" />
-      </div>
-      <div class="field">
-        <label for="newConfirm" data-i18n="confirmLabel">REPEAT THE CODE</label>
-        <input id="newConfirm" type="password" autocomplete="new-password" />
-      </div>
-      <div class="row-btns">
-        <button class="toggle-btn" id="changeCodeBtn" type="button"><span data-i18n="changeBtn">CHANGE</span></button>
-        <button class="toggle-btn" id="removeCodeBtn" type="button"><span data-i18n="removeBtn">REMOVE</span></button>
-      </div>
-      <button class="toggle-btn full-btn" id="lockNowBtn" type="button"><span data-i18n="lockNowBtn">LOCK NOW</span></button>
-      <p class="settings-msg" id="settingsMsg" role="status" aria-live="polite"></p>
-    </div>
   </div>
 
   <div class="hero">
@@ -535,16 +428,6 @@
   /* ================= i18n ================= */
   var T = {
     en:{madridTime:"MADRID TIME",settings:"SETTINGS",language:"Language",hacker:"Hacker mode",
-      lockSetTitle:"SET YOUR CODE",lockEnterTitle:"ACCESS CODE",
-      lockSetSub:"First time here: choose your own code. You will type it every time you open this page on this device.",
-      lockEnterSub:"Enter your code to open your galaxy.",
-      codeLabel:"YOUR CODE",confirmLabel:"REPEAT THE CODE",setBtn:"SET CODE & ENTER",unlockBtn:"UNLOCK",
-      lockNote:"This is a privacy screen against curious eyes, not real security: anyone who can open the page code can bypass it. Never use a code you use elsewhere, and do not store real secrets behind it.",
-      codeShort:"Use at least 4 characters.",codeMismatch:"The two codes do not match.",codeWrong:"Wrong code. Try again.",
-      codeTitle:"ACCESS CODE",codeSub:"Change or remove the code that guards this page on this device.",
-      currentLabel:"CURRENT CODE",newLabel:"NEW CODE",changeBtn:"CHANGE",removeBtn:"REMOVE",lockNowBtn:"LOCK NOW",
-      codeChanged:"Code changed. Use the new code next time.",codeRemoved:"Code removed. Next open will ask you to set a new one.",
-      noCode:"No code is set on this device.",needCurrent:"Type your current code first.",
       tagline:"My private trading galaxy. One axis, blue electronic veins, and the good hours for simulation trades on XTB.",
       chipMain:"MAIN PAIR",chipWindow:"WINDOW",chipDays:"Tue–Thu",chipDaysSub:"BEST DAYS",chipSim:"SIMULATION",
       madridNow:"MADRID NOW · EUROPE/MADRID",
@@ -577,16 +460,6 @@
       logNote:"The first test, 26 December 2026. It rose a little and the prediction was right — and alone it proves nothing. The series continues in simulation, trade by trade, with every result counted after costs.",
       "vTitle":"THE DATA VAULT","vSub":"Everything collected on XTB since 26 December 2026, in one place. Exact numbers, uncertainty labelled, no signals and no promise of profit.","aTitle":"ACCOUNT REALITY","a1b":"not activated","a1":"The real XTB account exists but is not activated and holds €0.00. Nothing has been deposited.","a2b":"No Demo button","a2":"That is expected in Spain, not a fault: CNMV rules do not allow a free or symbolic CFD demo for Spanish retail clients, even if the client asks for it.","a3b":"lose","a3":"XTB's own Spanish help centre warns that 79% of retail CFD accounts lose money with this provider.","a4b":"Unresolved","a4":"Sources conflict on whether CFD is available to Spanish retail clients or only to professionals. We do not assume it is available.","a5b":"Never professional","a5":"We never ask for professional classification: it can remove negative-balance protection.","a6b":"Hands off","a6":"Muse never enters the account, never registers, never deposits and never presses buy or sell. Guidance is simulation only.","cTitle":"COSTS DECIDE FIRST","c1":"EURUSD and major index spreads are about 0.01% of nominal value — the cheapest category.","c2":"Stock, crypto and 24/7 CFDs cost 0.28–0.44% or more: roughly 30–50 times more, relatively.","c3b":"Swap = full nominal","c3":"Overnight swap is charged on the full nominal value, not the margin: index/gold long about 7–9% a year, oil about 16%, Bitcoin about 35.5%.","c4b":"~1% round trip","c4":"Currency conversion: real foreign stocks about 0.5% each way, roughly 1% there and back. CFD conversion is about 0.5% of the result only.","c5b":"Minimum size","c5":"The minimum trade size is the real constraint. If it breaks the €5 risk limit, the decision is no trade.","mTitle":"MARGIN CORRECTION · 24 DEC 2026","mSub":"From the XTB Spain margin table dated 24 December 2026 (retail). The margin table and the app ticket beat marketing instrument pages.","m1":"All listed .24H7 instruments carry 20% retail margin — not the 50% (1:2) shown on the ANTH.24H7 instrument page. More leverage than the page suggests, not extra protection.","m2":"SPA35 margin is 10% (1:10); US500 is 5% (1:20).","m3b":"Multipliers","m3":"US500: index level × $50 per lot, minimum 0.01. SPA35: level × €10 per lot, minimum 0.005.","m4b":"Hedging = both legs","m4":"Hedged positions now block the sum of both legs' margin. The one-margin hedge loophole is closed for new positions.","m5":"Exercise: minimum US500 with a 0.5% stop risks about 3.5R. No trade.","m6":"Exercise: size fits, but break-even needs about 55% intraday, 57% after one night. No proven edge — no trade.","m7":"Exercise: the spread alone eats about 0.89R of a 0.5% target. No trade.","tTitle":"THE 70–80% TRUTH","t1b":"Manufactured","t1":"A 70–80% win rate is manufactured with a tiny target and a huge stop. A random walk gives it for free — with negative expectancy after spread.","t2":"EURUSD at 80%: wins pay +€1.17, losses cost −€5.08. Expectancy is −€0.08 per trade. Winning often, losing money.","t3":"Serious evidence on genuine directional accuracy sits around 49–54%, nowhere near 70–80%.","t4":"The real target is positive net expectancy after spread, swap, conversion, slippage and tax — not win rate alone.","t5":"At 19% Spanish savings tax, if losses cannot be offset, break-even alone rises to about 55.2%.","t6":"Proving a true 55% edge needs about 783 independent predictions. 20–30 only teach the process.","bTitle":"FIRST BACKTEST — KILLED","bSub":"Pre-registered EURUSD SMA20/50 on ECB daily reference rates, 2010–2026, with full XTB costs. Rules frozen before the data was touched.","bk1":"Development net (2010–2020)","bk2":"…of which overnight swap","bk3":"Validation (2020–2023)","bk4":"Validation with doubled costs","bk5":"Max drawdown, development","bVerdictB":"VERDICT: KILLED.","bVerdict":"Slow overnight EURUSD holding is out — swap on the full nominal, not spread, is the dominant cost. No parameter rescue on the same data.","pTitle":"THE PLAN","p1b":"Sun 27 Dec","p1":"Start when he wakes up and writes «استيقظت». Step by step, simulation only.","p2":"Practical training on the 27th, second-day report around midday on Monday 28 December.","p3":"€1,000 virtual, €5 risk per trade (0.5%), one trade at a time, stop and target written before entry.","p4b":"Tue–Thu 16:00–18:30","p4":"EURUSD only, Madrid time, no major news. Avoid CPI/NFP 14:30, ECB 14:15, FOMC 20:00, weekends and overnight holding.","p5b":"Real money: €0","p5":"No deposit until simulation proves net profit after costs and tax, with money that could be lost entirely.","moTitle":"€10,000 A MONTH — THE ARITHMETIC","mo1":"From €1,000 capital","mo2":"From €100,000 capital","mo3":"From €1,000,000 capital","moPer":"/month","mo1t":"Impossible. No method does this month after month.","mo2t":"Extremely dangerous. Chasing it risks the whole capital.","mo3t":"Relatively realistic as an aim — still not guaranteed, and it needs the million first.","lTitle":"NO QUICK LOOPHOLE","l1b":"Referrals finished","l1":"The referral programme has finished. There is no quick referral income.","l2b":"CNMV ban","l2":"CNMV bans CFD incentives and pay-per-client rewards for Spanish retail traffic.","l3":"XTB Partnerships is only a longer route: it needs acceptance, a real audience and a compliant model — per-client payment is not allowed for Spain traffic.","gTitle":"SECURITY & STATE GATES","g1b":"Never share","g1":"XTB never asks for your password, one-time codes, card details, AnyDesk or a transfer. Private WhatsApp/Telegram signal groups promising big profits are a classic scam.","g2b":"Verify","g2":"Type xtb.com yourself or use the official app. Check any “XTB” that contacts you against the CNMV register.","g3b":"State gate","g3":"No trade if sleep under 6 hours, anger / revenge urge / money urgency at 6+ out of 10, two losses in a day, −2R in a day or −5R in a week.","g4b":"After a loss","g4":"15 minutes with no new entry, write the reason down. Size never increases after a loss or a winning streak.","uTitle":"STILL UNKNOWN","u1":"Whether CFD is actually available on this retail account in Spain — sources conflict.","u2":"Exact spread, swap and margin on the app ticket for each instrument — the ticket decides, not marketing pages.","u3":"Tax residence, the exact tax box for CFD and fractional rights, and XTB custody country for Modelo 720.","u4":"Whether Muse's probabilities beat chance — one prediction proves nothing; a long recorded series decides.","u5":"Options on XTB Spain are buy-only: no selling premium, so the usual high-win-rate option strategies do not exist here.",footer:"Z XTB is a private learning page for simulation on XTB. No live prices, no signals, no account access, and no promise of profit. Most retail CFD accounts lose money — that is exactly why we start with simulation."},
     ar:{madridTime:"توقيت مدريد",settings:"الإعدادات",language:"اللغة",hacker:"وضع الهاكرز",
-      lockSetTitle:"ضع كودك",lockEnterTitle:"كود الدخول",
-      lockSetSub:"أول مرة هنا: اختر كودك بنفسك. ستكتبه كل مرة تفتح فيها هذه الصفحة على هذا الجهاز.",
-      lockEnterSub:"اكتب كودك لفتح مجرتك.",
-      codeLabel:"كودك",confirmLabel:"كرر الكود",setBtn:"احفظ الكود وادخل",unlockBtn:"افتح",
-      lockNote:"هذه شاشة خصوصية ضد العيون الفضولية، وليست حماية حقيقية: من يستطيع فتح كود الصفحة يستطيع تجاوزها. لا تستعمل كوداً تستعمله في مكان آخر، ولا تخزن أسراراً حقيقية خلفها.",
-      codeShort:"استعمل 4 رموز على الأقل.",codeMismatch:"الكودان غير متطابقين.",codeWrong:"كود خاطئ. حاول مرة أخرى.",
-      codeTitle:"كود الدخول",codeSub:"غيّر أو احذف الكود الذي يحرس هذه الصفحة على هذا الجهاز.",
-      currentLabel:"الكود الحالي",newLabel:"الكود الجديد",changeBtn:"تغيير",removeBtn:"حذف",lockNowBtn:"اقفل الآن",
-      codeChanged:"تغيّر الكود. استعمل الكود الجديد في المرة القادمة.",codeRemoved:"حُذف الكود. الفتح القادم سيطلب وضع كود جديد.",
-      noCode:"لا يوجد كود محفوظ على هذا الجهاز.",needCurrent:"اكتب كودك الحالي أولاً.",
       tagline:"مجرتي الخاصة للتداول. محور واحد، عروق إلكترونية زرقاء، والأوقات الجيدة لصفقات المحاكاة على XTB.",
       chipMain:"الزوج الرئيسي",chipWindow:"النافذة",chipDays:"الثلاثاء–الخميس",chipDaysSub:"أفضل الأيام",chipSim:"محاكاة",
       madridNow:"مدريد الآن · EUROPE/MADRID",
@@ -619,16 +492,6 @@
       logNote:"الاختبار الأول، 26 ديسمبر 2026. صعد قليلاً وكان التوقع صحيحاً — وحده لا يثبت شيئاً. السلسلة تستمر في المحاكاة، صفقة بعد صفقة، وكل نتيجة محسوبة بعد التكاليف.",
       "vTitle":"خزنة البيانات","vSub":"كل ما جُمع حول XTB منذ 26 ديسمبر 2026، في مكان واحد. أرقام دقيقة، والشك موسوم، بلا إشارات وبلا وعد بالربح.","aTitle":"حقيقة الحساب","a1b":"غير مفعّل","a1":"حساب XTB الحقيقي موجود لكنه غير مفعّل ورصيده 0.00€. لم يُودع شيء.","a2b":"لا زر Demo","a2":"هذا متوقع في إسبانيا، ليس عطلاً: قواعد CNMV لا تسمح بـDemo مجاني أو رمزي لCFD لأفراد إسبانيا، حتى لو طلبه العميل.","a3b":"يخسرون","a3":"مركز مساعدة XTB الإسباني نفسه يحذر أن 79% من حسابات CFD للأفراد تخسر المال مع هذا المزود.","a4b":"غير محسوم","a4":"المصادر متعارضة: هل CFD متاح لأفراد إسبانيا أم للمحترفين فقط؟ لا نفترض أنه متاح.","a5b":"أبداً محترف","a5":"لا نطلب تصنيف محترف أبداً: قد يزيل حماية الرصيد السلبي.","a6b":"بلا دخول","a6":"Muse لا يدخل الحساب أبداً، لا يسجل، لا يودع، ولا يضغط شراء أو بيع. الإرشاد محاكاة فقط.","cTitle":"التكاليف تقرر أولاً","c1":"فارق EURUSD والمؤشرات الرئيسية نحو 0.01% من القيمة الاسمية — الفئة الأرخص.","c2":"CFD الأسهم والكريبتو و24/7 يكلف 0.28–0.44% أو أكثر: نحو 30–50 مرة أغلى نسبياً.","c3b":"السواب على الاسمية الكاملة","c3":"سواب المبيت يُحسب على القيمة الاسمية الكاملة لا الهامش: مؤشرات/ذهب شراء نحو 7–9% سنوياً، نفط نحو 16%، بيتكوين نحو 35.5%.","c4b":"نحو 1% ذهاباً وإياباً","c4":"تحويل العملة: أسهم أجنبية حقيقية نحو 0.5% كل اتجاه، أي نحو 1% ذهاباً وإياباً. تحويل CFD نحو 0.5% من النتيجة فقط.","c5b":"الحجم الأدنى","c5":"الحجم الأدنى هو القيد الحقيقي. إذا كسر حد مخاطرة 5€، القرار: لا صفقة.","mTitle":"تصحيح الهامش · 24 ديسمبر 2026","mSub":"من جدول ضمانات XTB España المؤرخ 24 ديسمبر 2026 (أفراد). جدول الضمانات وتذكرة التطبيق يغلبان صفحات الأدوات التسويقية.","m1":"كل أدوات .24H7 المدرجة هامشها للأفراد 20% — لا 50% (1:2) المعروضة في صفحة أداة ANTH.24H7. رافعة أعلى مما توحي به الصفحة، لا حماية إضافية.","m2":"هامش SPA35 هو 10% (1:10)؛ وUS500 هو 5% (1:20).","m3b":"المضاعفات","m3":"US500: مستوى المؤشر × 50$ للوت، أدنى 0.01. SPA35: المستوى × 10€ للوت، أدنى 0.005.","m4b":"التغطية = الساقان","m4":"مراكز التغطية تحجز الآن مجموع هامش الساقين. ثغرة الهامش الواحد أُغلقت للمراكز الجديدة.","m5":"تمرين: أدنى US500 بوقف 0.5% يخاطر بنحو 3.5R. لا صفقة.","m6":"تمرين: الحجم يناسب، لكن التعادل يحتاج نحو 55% داخل اليوم و57% بعد ليلة. لا أفضلية مثبتة — لا صفقة.","m7":"تمرين: الفارق وحده يأكل نحو 0.89R من هدف 0.5%. لا صفقة.","tTitle":"حقيقة 70–80%","t1b":"مصنوعة","t1":"نسبة إصابة 70–80% تُصنع بهدف صغير ووقف ضخم. المشي العشوائي يعطيها مجاناً — بتوقع سالب بعد الفارق.","t2":"EURUSD عند 80%: الفوز +1.17€ والخسارة −5.08€. التوقع −0.08€ في الصفقة. فوز متكرر وخسارة مال.","t3":"الأدلة الجدية على دقة الاتجاه الحقيقية حول 49–54%، بعيدة جداً عن 70–80%.","t4":"الهدف الحقيقي توقع صافٍ موجب بعد الفارق والسواب والتحويل والانزلاق والضريبة — لا نسبة الإصابة وحدها.","t5":"بضريبة ادخار إسبانية 19%، إن لم تُعوَّض الخسائر، يرتفع التعادل وحده إلى نحو 55.2%.","t6":"إثبات أفضلية 55% حقيقية يحتاج نحو 783 توقعاً مستقلاً. 20–30 تعلّم العملية فقط.","bTitle":"أول اختبار رجعي — مقتول","bSub":"EURUSD SMA20/50 مسجل مسبقاً على أسعار ECB المرجعية اليومية 2010–2026، بتكاليف XTB كاملة. القواعد جُمدت قبل لمس البيانات.","bk1":"صافي التطوير (2010–2020)","bk2":"…منه سواب المبيت","bk3":"التحقق (2020–2023)","bk4":"التحقق بتكاليف مضاعفة","bk5":"التراجع الأقصى، التطوير","bVerdictB":"الحكم: مقتول.","bVerdict":"إبقاء EURUSD البطيء ليلياً خارج — سواب الاسمية الكاملة، لا الفارق، هو التكلفة القاتلة. لا إنقاذ بتغيير المعلمات على نفس البيانات.","pTitle":"الخطة","p1b":"الأحد 27 ديسمبر","p1":"البداية عندما يستيقظ ويكتب «استيقظت». خطوة بخطوة، محاكاة فقط.","p2":"تدريب عملي في 27، وتقرير اليوم الثاني حول منتصف نهار الاثنين 28 ديسمبر.","p3":"1,000€ افتراضية، مخاطرة 5€ في الصفقة (0.5%)، صفقة واحدة في كل مرة، والوقف والهدف مكتوبان قبل الدخول.","p4b":"الثلاثاء–الخميس 16:00–18:30","p4":"EURUSD فقط، بتوقيت مدريد، بلا أخبار كبرى. تجنب CPI/NFP ‏14:30 وECB ‏14:15 وFOMC ‏20:00 وعطلة نهاية الأسبوع والمبيت.","p5b":"المال الحقيقي: 0€","p5":"لا إيداع حتى تثبت المحاكاة ربحاً صافياً بعد التكاليف والضريبة، وبمال يمكن خسارته كاملاً.","moTitle":"10,000€ شهرياً — الحساب","mo1":"من رأس مال 1,000€","mo2":"من رأس مال 100,000€","mo3":"من رأس مال 1,000,000€","moPer":"/شهر","mo1t":"مستحيل. لا طريقة تفعل هذا شهراً بعد شهر.","mo2t":"خطير جداً. مطاردته تخاطر برأس المال كله.","mo3t":"واقعي نسبياً كهدف — وما زال غير مضمون، ويحتاج المليون أولاً.","lTitle":"لا ثغرة سريعة","l1b":"الإحالات انتهت","l1":"برنامج الإحالات انتهى. لا دخل إحالات سريع.","l2b":"حظر CNMV","l2":"CNMV تحظر حوافز CFD ومكافآت الدفع عن كل عميل لحركة أفراد إسبانيا.","l3":"XTB Partnerships طريق أطول فقط: يحتاج قبولاً وجمهوراً حقيقياً ونموذجاً متوافقاً — الدفع عن كل عميل غير مسموح لحركة إسبانيا.","gTitle":"بوابات الأمن والحالة","g1b":"لا تشارك أبداً","g1":"XTB لا تطلب أبداً كلمة المرور أو رموزاً لمرة واحدة أو بيانات بطاقة أو AnyDesk أو تحويلاً. مجموعات إشارات WhatsApp/Telegram الخاصة التي تعد بأرباح كبيرة احتيال كلاسيكي.","g2b":"تحقق","g2":"اكتب xtb.com بنفسك أو استعمل التطبيق الرسمي. تحقق من أي «XTB» تخاطبك مقابل سجل CNMV.","g3b":"بوابة الحالة","g3":"لا صفقة إن كان النوم أقل من 6 ساعات، أو الغضب/رغبة الانتقام/إلحاح المال 6+ من 10، أو خسارتان في اليوم، أو −2R في اليوم أو −5R في الأسبوع.","g4b":"بعد خسارة","g4":"15 دقيقة بلا دخول جديد، واكتب السبب. الحجم لا يزيد أبداً بعد خسارة أو سلسلة ربح.","uTitle":"ما زال مجهولاً","u1":"هل CFD متاح فعلاً في هذا الحساب الفردي في إسبانيا — المصادر متعارضة.","u2":"الفارق والسواب والهامش الدقيق في تذكرة التطبيق لكل أداة — التذكرة تقرر، لا صفحات التسويق.","u3":"الإقامة الضريبية، وخانة CFD والحقوق المجزأة الضريبية بالضبط، وبلد حفظ XTB لأغراض Modelo 720.","u4":"هل احتمالات Muse تتفوق على الصدفة — توقع واحد لا يثبت شيئاً؛ سلسلة طويلة مسجلة تقرر.","u5":"خيارات XTB España شراء فقط: لا بيع قسط، فاستراتيجيات الخيارات ذات الإصابة العالية المعتادة غير موجودة هنا.",footer:"Z XTB صفحة تعلم خاصة للمحاكاة على XTB. لا أسعار مباشرة، لا إشارات، لا دخول إلى الحساب، ولا وعد بالربح. أغلب حسابات CFD للأفراد تخسر المال — ولهذا بالضبط نبدأ بالمحاكاة."},
     es:{madridTime:"HORA DE MADRID",settings:"AJUSTES",language:"Idioma",hacker:"Modo hacker",
-      lockSetTitle:"CREA TU CÓDIGO",lockEnterTitle:"CÓDIGO DE ACCESO",
-      lockSetSub:"Primera vez aquí: elige tu propio código. Lo escribirás cada vez que abras esta página en este dispositivo.",
-      lockEnterSub:"Escribe tu código para abrir tu galaxia.",
-      codeLabel:"TU CÓDIGO",confirmLabel:"REPITE EL CÓDIGO",setBtn:"GUARDAR Y ENTRAR",unlockBtn:"DESBLOQUEAR",
-      lockNote:"Esto es una pantalla de privacidad contra ojos curiosos, no seguridad real: quien pueda abrir el código de la página puede saltársela. No uses un código que uses en otro sitio ni guardes secretos reales detrás.",
-      codeShort:"Usa al menos 4 caracteres.",codeMismatch:"Los dos códigos no coinciden.",codeWrong:"Código incorrecto. Inténtalo otra vez.",
-      codeTitle:"CÓDIGO DE ACCESO",codeSub:"Cambia o elimina el código que protege esta página en este dispositivo.",
-      currentLabel:"CÓDIGO ACTUAL",newLabel:"CÓDIGO NUEVO",changeBtn:"CAMBIAR",removeBtn:"ELIMINAR",lockNowBtn:"BLOQUEAR AHORA",
-      codeChanged:"Código cambiado. Usa el nuevo la próxima vez.",codeRemoved:"Código eliminado. La próxima vez te pedirá crear uno nuevo.",
-      noCode:"No hay ningún código guardado en este dispositivo.",needCurrent:"Escribe primero tu código actual.",
       tagline:"Mi galaxia privada de trading. Un eje, venas electrónicas azules y las buenas horas para operar en simulación en XTB.",
       chipMain:"PAR PRINCIPAL",chipWindow:"VENTANA",chipDays:"Mar–Jue",chipDaysSub:"MEJORES DÍAS",chipSim:"SIMULACIÓN",
       madridNow:"MADRID AHORA · EUROPE/MADRID",
@@ -661,16 +524,6 @@
       logNote:"La primera prueba, 26 de diciembre de 2026. Subió un poco y la predicción fue correcta, y sola no prueba nada. La serie continúa en simulación, operación a operación, contando cada resultado después de costes.",
       footer:"Z XTB es una página privada de aprendizaje para simular en XTB. Sin precios en vivo, sin señales, sin acceso a la cuenta y sin promesa de beneficio. La mayoría de cuentas CFD minoristas pierde dinero: por eso empezamos con simulación."},
     fr:{madridTime:"HEURE DE MADRID",settings:"RÉGLAGES",language:"Langue",hacker:"Mode hacker",
-      lockSetTitle:"CRÉE TON CODE",lockEnterTitle:"CODE D'ACCÈS",
-      lockSetSub:"Première fois ici : choisis ton propre code. Tu le taperas à chaque ouverture de cette page sur cet appareil.",
-      lockEnterSub:"Tape ton code pour ouvrir ta galaxie.",
-      codeLabel:"TON CODE",confirmLabel:"RÉPÈTE LE CODE",setBtn:"ENREGISTRER ET ENTRER",unlockBtn:"DÉVERROUILLER",
-      lockNote:"Ceci est un écran de confidentialité contre les yeux curieux, pas une vraie sécurité : quiconque peut ouvrir le code de la page peut le contourner. N'utilise pas un code utilisé ailleurs et ne cache aucun vrai secret derrière.",
-      codeShort:"Utilise au moins 4 caractères.",codeMismatch:"Les deux codes ne correspondent pas.",codeWrong:"Code incorrect. Réessaie.",
-      codeTitle:"CODE D'ACCÈS",codeSub:"Change ou supprime le code qui protège cette page sur cet appareil.",
-      currentLabel:"CODE ACTUEL",newLabel:"NOUVEAU CODE",changeBtn:"CHANGER",removeBtn:"SUPPRIMER",lockNowBtn:"VERROUILLER",
-      codeChanged:"Code changé. Utilise le nouveau la prochaine fois.",codeRemoved:"Code supprimé. La prochaine ouverture demandera d'en créer un nouveau.",
-      noCode:"Aucun code n'est enregistré sur cet appareil.",needCurrent:"Tape d'abord ton code actuel.",
       tagline:"Ma galaxie privée de trading. Un axe, des veines électroniques bleues et les bonnes heures pour trader en simulation sur XTB.",
       chipMain:"PAIRE PRINCIPALE",chipWindow:"FENÊTRE",chipDays:"Mar–Jeu",chipDaysSub:"MEILLEURS JOURS",chipSim:"SIMULATION",
       madridNow:"MADRID MAINTENANT · EUROPE/MADRID",
@@ -716,7 +569,6 @@
     var btns = document.querySelectorAll(".lang-btn");
     for (var j=0;j<btns.length;j++) btns[j].classList.toggle("active", btns[j].getAttribute("data-lang")===l);
     tickClock();
-    if (typeof refreshLockText === "function") refreshLockText();
   }
   document.querySelectorAll(".lang-btn").forEach(function(b){
     b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
@@ -787,129 +639,6 @@
     }
   }
   tickClock(); setInterval(tickClock, 1000);
-
-  /* ================= code lock (privacy screen, not real security) ================= */
-  var LOCK_KEY = "zxtb_code_hash_v1";
-  function storedCode(){
-    try { var raw = localStorage.getItem(LOCK_KEY); return raw ? JSON.parse(raw) : null; }
-    catch(e){ return null; }
-  }
-  function makeSalt(){
-    var bytes = new Uint8Array(16);
-    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
-    else for (var i=0;i<bytes.length;i++) bytes[i] = Math.floor(Math.random()*256);
-    return Array.prototype.map.call(bytes, function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
-  }
-  function hashWith(algo, code, salt){
-    var text = salt + ":" + code;
-    if (algo === "sha256" && window.crypto && crypto.subtle && window.TextEncoder){
-      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
-        return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
-      });
-    }
-    /* Fallback for contexts without crypto.subtle (e.g. some file:// opens). */
-    var out = "";
-    for (var round=0; round<8; round++){
-      var h = 0x811c9dc5 ^ round;
-      for (var i=0;i<text.length;i++){ h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-      for (var k=0;k<2000;k++){ h ^= h << 13; h ^= h >>> 17; h ^= h << 5; h = Math.imul(h, 0x01000193); }
-      out += ("0000000" + (h>>>0).toString(16)).slice(-8);
-    }
-    return Promise.resolve(out);
-  }
-  function saveCode(code){
-    var algo = (window.crypto && crypto.subtle) ? "sha256" : "fnv";
-    var salt = makeSalt();
-    return hashWith(algo, code, salt).then(function(hash){
-      try { localStorage.setItem(LOCK_KEY, JSON.stringify({v:1, algo:algo, salt:salt, hash:hash})); } catch(e){}
-    });
-  }
-  function verifyCode(code){
-    var s = storedCode();
-    if (!s) return Promise.resolve(false);
-    return hashWith(s.algo, code, s.salt).then(function(hash){ return hash === s.hash; });
-  }
-
-  var lockForm = document.getElementById("lockForm"),
-      lockCode = document.getElementById("lockCode"),
-      lockConfirm = document.getElementById("lockConfirm"),
-      confirmField = document.getElementById("confirmField"),
-      lockMsg = document.getElementById("lockMsg");
-  function refreshLockText(){
-    var setup = !storedCode(), t = T[lang];
-    document.getElementById("lockTitle").textContent = setup ? t.lockSetTitle : t.lockEnterTitle;
-    document.getElementById("lockSub").textContent = setup ? t.lockSetSub : t.lockEnterSub;
-    document.getElementById("lockBtn").textContent = setup ? t.setBtn : t.unlockBtn;
-    confirmField.hidden = !setup;
-    lockCode.setAttribute("autocomplete", setup ? "new-password" : "current-password");
-  }
-  function showLock(){
-    document.body.classList.add("locked");
-    refreshLockText();
-    lockCode.value = ""; lockConfirm.value = ""; lockMsg.textContent = "";
-    setTimeout(function(){ lockCode.focus(); }, 60);
-  }
-  function hideLock(){
-    document.body.classList.remove("locked");
-    lockCode.value = ""; lockConfirm.value = ""; lockMsg.textContent = "";
-    if (typeof resize === "function") resize();
-  }
-  function lockError(text){
-    lockMsg.textContent = text;
-    lockForm.classList.remove("shake");
-    void lockForm.offsetWidth;
-    lockForm.classList.add("shake");
-    lockCode.select();
-  }
-  lockForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var code = lockCode.value;
-    if (!storedCode()){
-      if (code.length < 4) { lockError(T[lang].codeShort); return; }
-      if (code !== lockConfirm.value) { lockError(T[lang].codeMismatch); return; }
-      saveCode(code).then(hideLock);
-    } else {
-      verifyCode(code).then(function(ok){
-        if (ok) hideLock(); else lockError(T[lang].codeWrong);
-      });
-    }
-  });
-
-  var settingsMsg = document.getElementById("settingsMsg");
-  function clearCodeFields(){
-    document.getElementById("curCode").value = "";
-    document.getElementById("newCode").value = "";
-    document.getElementById("newConfirm").value = "";
-  }
-  document.getElementById("changeCodeBtn").addEventListener("click", function(){
-    var cur = document.getElementById("curCode").value,
-        nw = document.getElementById("newCode").value,
-        cf = document.getElementById("newConfirm").value;
-    if (!storedCode()) { settingsMsg.textContent = T[lang].noCode; return; }
-    if (!cur) { settingsMsg.textContent = T[lang].needCurrent; return; }
-    if (nw.length < 4) { settingsMsg.textContent = T[lang].codeShort; return; }
-    if (nw !== cf) { settingsMsg.textContent = T[lang].codeMismatch; return; }
-    verifyCode(cur).then(function(ok){
-      if (!ok) { settingsMsg.textContent = T[lang].codeWrong; return; }
-      saveCode(nw).then(function(){ clearCodeFields(); settingsMsg.textContent = T[lang].codeChanged; });
-    });
-  });
-  document.getElementById("removeCodeBtn").addEventListener("click", function(){
-    var cur = document.getElementById("curCode").value;
-    if (!storedCode()) { settingsMsg.textContent = T[lang].noCode; return; }
-    if (!cur) { settingsMsg.textContent = T[lang].needCurrent; return; }
-    verifyCode(cur).then(function(ok){
-      if (!ok) { settingsMsg.textContent = T[lang].codeWrong; return; }
-      try { localStorage.removeItem(LOCK_KEY); } catch(e){}
-      clearCodeFields(); settingsMsg.textContent = T[lang].codeRemoved;
-    });
-  });
-  document.getElementById("lockNowBtn").addEventListener("click", function(){
-    settings.classList.remove("open");
-    burger.setAttribute("aria-expanded","false");
-    showLock();
-  });
-  showLock();
 
   /* ================= galaxy canvas ================= */
   var gc = document.getElementById("galaxy"), gx = gc.getContext("2d");
