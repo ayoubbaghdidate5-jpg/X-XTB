@@ -84,7 +84,7 @@
   .axis .z{font-family:var(--mono);font-weight:800;font-size:clamp(52px,12vw,76px);line-height:.95;color:var(--green);text-shadow:0 0 18px rgba(43,255,98,1),0 0 44px rgba(43,255,98,.6)}
   .axis small{font-family:var(--mono);font-size:10px;letter-spacing:.34em;color:var(--green)}
   .chip{
-    position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
+    position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;
     font-family:var(--mono);font-size:12px;font-weight:700;color:var(--green);
     background:rgba(0,14,5,.88);border:1px solid var(--line);border-radius:999px;padding:7px 12px;
     box-shadow:0 0 16px rgba(25,182,255,.35);
@@ -209,6 +209,8 @@
       <div class="chip" style="left:87%;top:27%">16:00–18:30<small data-i18n="chipWindow">WINDOW</small></div>
       <div class="chip" style="left:12%;top:73%"><span data-i18n="chipDays">Tue–Thu</span><small data-i18n="chipDaysSub">BEST DAYS</small></div>
       <div class="chip" style="left:88%;top:73%">€1,000<small data-i18n="chipSim">SIMULATION</small></div>
+      <div class="chip" style="left:50%;top:14%"><span data-i18n="chipAcc">ACCURACY 55%</span><small data-i18n="chipAccSub">CLAIMED · 1/1 HIT · NOT PROVEN YET</small></div>
+      <div class="chip" style="left:50%;top:86%"><span data-i18n="chipNoTrade">NO TRADE IS A DECISION</span></div>
     </div>
 
     <div class="status">
@@ -430,6 +432,7 @@
     en:{madridTime:"MADRID TIME",settings:"SETTINGS",language:"Language",hacker:"Hacker mode",
       tagline:"My private trading galaxy. One axis, blue electronic veins, and the good hours for simulation trades on XTB.",
       chipMain:"MAIN PAIR",chipWindow:"WINDOW",chipDays:"Tue–Thu",chipDaysSub:"BEST DAYS",chipSim:"SIMULATION",
+      chipAcc:"ACCURACY 55%",chipAccSub:"CLAIMED · 1/1 HIT · NOT PROVEN YET",chipNoTrade:"NO TRADE IS A DECISION",
       madridNow:"MADRID NOW · EUROPE/MADRID",
       open:"Window OPEN — EURUSD simulation time",closed:"Window closed — watch and learn",
       endsIn:"Window ends in ",opensIn:"Next window opens in ",onDay:" on ",
@@ -462,6 +465,7 @@
     ar:{madridTime:"توقيت مدريد",settings:"الإعدادات",language:"اللغة",hacker:"وضع الهاكرز",
       tagline:"مجرتي الخاصة للتداول. محور واحد، عروق إلكترونية زرقاء، والأوقات الجيدة لصفقات المحاكاة على XTB.",
       chipMain:"الزوج الرئيسي",chipWindow:"النافذة",chipDays:"الثلاثاء–الخميس",chipDaysSub:"أفضل الأيام",chipSim:"محاكاة",
+      chipAcc:"الدقة 55%",chipAccSub:"مُدَّعاة · إصابة 1/1 · غير مثبتة بعد",chipNoTrade:"عدم التداول قرار",
       madridNow:"مدريد الآن · EUROPE/MADRID",
       open:"النافذة مفتوحة — وقت محاكاة EURUSD",closed:"النافذة مغلقة — نراقب ونتعلم",
       endsIn:"تنتهي النافذة بعد ",opensIn:"النافذة القادمة تفتح بعد ",onDay:" يوم ",
@@ -494,6 +498,7 @@
     es:{madridTime:"HORA DE MADRID",settings:"AJUSTES",language:"Idioma",hacker:"Modo hacker",
       tagline:"Mi galaxia privada de trading. Un eje, venas electrónicas azules y las buenas horas para operar en simulación en XTB.",
       chipMain:"PAR PRINCIPAL",chipWindow:"VENTANA",chipDays:"Mar–Jue",chipDaysSub:"MEJORES DÍAS",chipSim:"SIMULACIÓN",
+      chipAcc:"PRECISIÓN 55%",chipAccSub:"DECLARADA · 1/1 ACIERTO · AÚN SIN PROBAR",chipNoTrade:"NO OPERAR ES UNA DECISIÓN",
       madridNow:"MADRID AHORA · EUROPE/MADRID",
       open:"Ventana ABIERTA — hora de simulación EURUSD",closed:"Ventana cerrada — observar y aprender",
       endsIn:"La ventana termina en ",opensIn:"La próxima ventana abre en ",onDay:" el ",
@@ -526,6 +531,7 @@
     fr:{madridTime:"HEURE DE MADRID",settings:"RÉGLAGES",language:"Langue",hacker:"Mode hacker",
       tagline:"Ma galaxie privée de trading. Un axe, des veines électroniques bleues et les bonnes heures pour trader en simulation sur XTB.",
       chipMain:"PAIRE PRINCIPALE",chipWindow:"FENÊTRE",chipDays:"Mar–Jeu",chipDaysSub:"MEILLEURS JOURS",chipSim:"SIMULATION",
+      chipAcc:"PRÉCISION 55%",chipAccSub:"ANNONCÉE · 1/1 RÉUSSI · PAS ENCORE PROUVÉ",chipNoTrade:"NE PAS TRADER EST UNE DÉCISION",
       madridNow:"MADRID MAINTENANT · EUROPE/MADRID",
       open:"Fenêtre OUVERTE — heure de simulation EURUSD",closed:"Fenêtre fermée — observer et apprendre",
       endsIn:"La fenêtre se termine dans ",opensIn:"La prochaine fenêtre ouvre dans ",onDay:" le ",
