@@ -318,6 +318,7 @@
       <a href="#swap" data-i18n="sTitle">SPAIN SWAP TABLE — VERIFIED</a>
       <a href="#fails" data-i18n="fTitle">IF XTB FAILS — NOT €100,000</a>
       <a href="#cash-interest" data-i18n="ciNav">5.28 CASH INTEREST &amp; WITHDRAWALS</a>
+      <a href="#exit-costs" data-i18n="evNav">5.29 EXIT COSTS &amp; VOTING</a>
       <a href="#unknown" data-i18n="uTitle">STILL UNKNOWN</a>
     </nav>
   </section>
@@ -506,6 +507,21 @@
       <li><span data-i18n="ci9">Rule: compare every future strategy net against the available-cash alternative (variable interest after withholding, no market risk but §5.27 protection limits); never count a 90-day welcome rate as permanent; never convert account currency for an interest gap smaller than the round-trip conversion cost.</span></li>
       <li><span data-i18n="ci10">Sources: </span><a href="https://www.xtb.com/es/interes" style="color:var(--green-soft);overflow-wrap:anywhere">xtb.com/es/interes</a><span> · </span><a href="https://www.xtb.com/es/interes/historical-rates" style="color:var(--green-soft);overflow-wrap:anywhere">xtb.com/es/interes/historical-rates</a><span data-i18n="ci10b"> · fee table 20 Oct 2026 · contract annex 27 Sep 2025 · dated secondary rates: </span><a href="https://economipedia.com/guia/analisis-de-la-cuenta-de-saldo-remunerada-de-xtb" style="color:var(--green-soft);overflow-wrap:anywhere">economipedia.com/guia/analisis-de-la-cuenta-de-saldo-remunerada-de-xtb</a><span> · </span><a href="https://www.rankia.com/blog/mejores-brokers/6105759-xtb-cuenta-saldo-remunerada" style="color:var(--green-soft);overflow-wrap:anywhere">rankia.com/blog/mejores-brokers/6105759-xtb-cuenta-saldo-remunerada</a><span data-i18n="ci10c">. Limits: the official rate table was not text-readable in this check, so current figures are dated secondary sources; whether blocked margin earns interest is not officially settled; Áyøub's actual withholding depends on his tax residence.</span></li>
       <li><span data-i18n="ci11">Simulation only. No real money, no deposit, no profit promise. — L3ALIM</span></li>
+    </ul>
+  </section>
+
+  <section id="exit-costs">
+    <h2 data-i18n="evTitle">5.29 Exit costs &amp; voting — 0% buying does not mean a free exit (study 2026-12-27)</h2>
+    <ul class="facts">
+      <li><span data-i18n="ev1">Transferring whole Spanish-listed securities (OMI) from XTB to another broker costs 0.10% of nominal value per ISIN, minimum €100 (including delisted shares); other markets €25/$25 per ISIN. Transferring INTO XTB is free. Source: XTB Spain fee table dated 20 October 2026.</span></li>
+      <li><span data-i18n="ev2">Internal transfer between XTB investment accounts: 0.50% of purchase nominal per ISIN, minimum €25/$25 — changing account currency by moving positions can cost more than converting cash.</span></li>
+      <li><span data-i18n="ev3">Fractional rights and Investment Plan positions cannot be transferred to another broker: they must be sold (a possible tax event); only completed whole units registered as securities can move.</span></li>
+      <li><span data-i18n="ev4">Voting is a paid service, not an automatic free right: registering to attend a general meeting €250 (€10 Warsaw), sending votes €10/$10, sending votes for fractional rights €50/$50, deposit certificate €250, dividend tax voucher €10. The official fee for fractional-rights votes proves vote instructions are possible under conditions, not guaranteed for every company/meeting.</span></li>
+      <li><span data-i18n="ev5">Tax (assuming Spanish tax residence): transferring the same securities under the same ownership to another broker is not a sale, so no immediate gain/loss and original acquisition date/value are kept; selling and rebuying is a full tax event and may trigger the two-month repurchase rule for losses. This differs from the deferred transfer regime for traditional investment funds, which does not cover listed ETFs (CNMV).</span></li>
+      <li><span data-i18n="ev6">Worked exercise, hypothetical €1,000 portfolio (one Spanish share €400 + two foreign positions €300 each, whole units, €100 unrealised gain): transferring as-is costs max(0.10%×400=€0.40, €100)=€100 + €25+€25 = €150, i.e. 15% of the portfolio, with no tax event. Selling and rebuying: 0% commission under the €100,000/month threshold + market spread both ways (unknown, must be measured) + tax €100×19%=€19 if no losses offset + Spanish FTT 0.20%×400=€0.80 on rebuying if market cap above €1bn — about €20 known cost before spread, cheaper in cash but it accelerates tax and leaves you out of the market during the move.</span></li>
+      <li><span data-i18n="ev7">No-trade case: buying 10 Spanish shares at €100 each because "commission is 0%" fails the exit gate — transferring them later costs 10×€100=€1,000, the whole capital. Do not buy split that way in simulation; if real shares ever come after the surplus gate, few ISINs, whole units not fractions, with exit cost (transfer vs sell) written into the purchase plan before any order.</span></li>
+      <li><span data-i18n="ev8">Rule: judge every future real position by full-cycle cost — entry (spread+conversion+FTT) + holding (custody/inactivity) + exit (per-ISIN transfer or sell+tax). The number of ISINs is itself a cost decision, because per-ISIN exit minimums crush small portfolios.</span></li>
+      <li><span data-i18n="ev9">Limits: actual transfer duration and per-company voting deadlines are not officially published in this check; receiving broker fees not included; tax treatment assumes Spanish residence, not advice. Simulation only: no deposit, no real trade, no profit promise.</span></li>
     </ul>
   </section>
 
